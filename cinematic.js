@@ -14,17 +14,18 @@
     const cleanup = [];
     if (showcase) {
       // Keep the foreground controls on the photo while the two planes separate.
+      gsap.set('.stack, .backplate', {transformPerspective: 1100});
       const hero = gsap.timeline({
         defaults: {ease: 'none', duration: 1},
         scrollTrigger: {
-          trigger: showcase, start: 'top 23%', end: 'bottom top',
+          trigger: showcase, start: 'top 18%', end: 'bottom top',
           scrub: 0.48, invalidateOnRefresh: true
         }
       });
       hero.to('.stack', {rotationX: 24, rotationY: -24, rotation: 11,
-          z: -110, yPercent: 13, transformPerspective: 1100, '--glint': '0%'}, 0)
+          z: -110, yPercent: 13, '--glint': '0%'}, 0)
         .to('.backplate', {rotation: -29, rotationY: 32, rotationX: -14,
-          yPercent: 7, xPercent: -3, z: -190, transformPerspective: 1100}, 0)
+          yPercent: 7, xPercent: -3, z: -190}, 0)
         .to('.orbit', {rotation: 32, rotationX: 56, scale: 1.14}, 0)
         .to('.quick', {yPercent: -85, rotation: -9, z: 55}, 0)
         .to('.code', {yPercent: 40, rotation: -48, z: 80}, 0)
@@ -71,7 +72,7 @@
     if (gallery) {
       const photos = gsap.utils.toArray('.classroom-shot');
       gsap.fromTo('.marquee-track', {
-        transformPerspective: 1300, rotationX: 35, transformOrigin: '0 100%'
+        transformPerspective: 1300, rotationX: 35, transformOrigin: '50vw 100%'
       }, {
         rotationX: 0, ease: 'none',
         scrollTrigger: {trigger: gallery, start:'top bottom', end:'top 45%', scrub:.5}
