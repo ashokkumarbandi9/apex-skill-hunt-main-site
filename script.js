@@ -1,101 +1,122 @@
 (() => {
-  const header = document.getElementById('header');
-  const progress = document.querySelector('.scroll-progress span');
-  const menu = document.querySelector('.menu');
-  const nav = document.querySelector('.nav nav');
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  const updateScroll = () => {
-    const y = window.scrollY || 0;
-    if (header) header.classList.toggle('scrolled', y > 18);
-    if (progress) {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      progress.style.width = `${max > 0 ? Math.min(100, (y / max) * 100) : 0}%`;
-    }
-    const parallaxVisual = document.getElementById('heroVisual');
-    if (parallaxVisual && !reduceMotion && window.innerWidth > 760) {
-      parallaxVisual.style.setProperty('--scroll-depth', `${Math.min(y * 0.055, 34)}px`);
-    }
-  };
-  updateScroll();
-  window.addEventListener('scroll', updateScroll, { passive: true });
-
-  if (menu && nav) {
-    menu.addEventListener('click', () => {
-      const isOpen = nav.classList.toggle('open');
-      menu.setAttribute('aria-expanded', String(isOpen));
-      menu.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
-    });
-    nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-      nav.classList.remove('open');
-      menu.setAttribute('aria-expanded', 'false');
-      menu.setAttribute('aria-label', 'Open navigation');
-    }));
-    window.addEventListener('resize', () => {
-      if (window.innerWidth > 760) {
-        nav.classList.remove('open');
-        menu.setAttribute('aria-expanded', 'false');
-      }
-    });
+  const one = selector => document.querySelector(selector);
+  const all = selector => [...document.querySelectorAll(selector)];
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const menu = one('.menu');
+  const nav = one('#navigation');
+  function setMenu(open) {
+    menu.setAttribute('aria-expanded', String(open));
+    nav.classList.toggle('open', open);
+    menu.textContent = open ? '×' : '☰';
   }
-
-  const revealItems = document.querySelectorAll('.reveal, .pop');
-  if ('IntersectionObserver' in window && !reduceMotion) {
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('revealed');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -45px 0px' });
-    revealItems.forEach((item, index) => {
-      item.style.transitionDelay = `${(index % 4) * 65}ms`;
-      observer.observe(item);
-    });
-  } else {
-    revealItems.forEach(item => item.classList.add('revealed'));
-  }
-
-  // Duplicate the classroom rail once so its horizontal motion loops seamlessly.
-  document.querySelectorAll('.marquee-track').forEach(track => {
-    if (track.dataset.loopReady) return;
-    Array.from(track.children).forEach(item => {
-      const clone = item.cloneNode(true);
-      clone.setAttribute('aria-hidden', 'true');
-      clone.querySelectorAll('img').forEach(img => img.alt = '');
-      track.appendChild(clone);
-    });
-    track.dataset.loopReady = 'true';
+  menu.addEventListener('click', () => {
+    setMenu(!nav.classList.contains('open'));
+    if (nav.classList.contains('open')) nav.querySelector('a').focus({preventScroll:true});
   });
-
-  // Gentle perspective tilt: disabled for touch devices and reduced-motion users.
-  const heroVisual = document.getElementById('heroVisual');
-  const heroFrame = document.querySelector('.hero-image-frame');
-  const tiltCards = document.querySelectorAll('.tilt-card');
-  if (!reduceMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    const addTilt = (element, max = 5) => {
-      element.addEventListener('pointermove', event => {
-        const rect = element.getBoundingClientRect();
-        const x = (event.clientX - rect.left) / rect.width;
-        const y = (event.clientY - rect.top) / rect.height;
-        const rx = (0.5 - y) * max;
-        const ry = (x - 0.5) * max;
-        element.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-2px)`;
-      });
-      element.addEventListener('pointerleave', () => { element.style.transform = ''; });
-    };
-    if (heroVisual && heroFrame) {
-      heroVisual.addEventListener('pointermove', event => {
-        const rect = heroVisual.getBoundingClientRect();
-        const x = (event.clientX - rect.left) / rect.width - 0.5;
-        const y = (event.clientY - rect.top) / rect.height - 0.5;
-        heroFrame.style.transform = `rotateY(${-8 + x * 9}deg) rotateX(${3 - y * 7}deg) translateZ(8px)`;
-      });
-      heroVisual.addEventListener('pointerleave', () => { heroFrame.style.transform = ''; });
+  document.addEventListener('click', e => {
+    if (!menu.contains(e.target)) setMenu(false);
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && nav.classList.contains('open')) {
+      setMenu(false);
+      menu.focus();
     }
-    tiltCards.forEach(card => addTilt(card, 3.2));
+  });
+  matchMedia('(max-width:1150px)').addEventListener('change', () => setMenu(false));
+
+  const slides = all('.slide');
+  if (slides.length) {
+    const pause = one('.pause');
+    let paused = motion.matches, timer, index = 0;
+    function show(step) {
+      index = (index + step + slides.length) % slides.length;
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('current', i === index);
+        slide.setAttribute('aria-hidden', String(i !== index));
+      });
+    }
+    function schedule() {
+      clearInterval(timer);
+      if (!paused && !document.hidden) timer = setInterval(() => show(1), 6500);
+      pause.textContent = paused ? '▶' : 'Ⅱ';
+      pause.setAttribute('aria-label', paused ? 'Play slideshow' : 'Pause slideshow');
+    }
+    pause.addEventListener('click', () => { paused = !paused; schedule(); });
+    document.addEventListener('visibilitychange', schedule);
+    motion.addEventListener('change', () => { paused = motion.matches; schedule(); });
+    all('.slide-tools [data-step]').forEach(button => {
+      button.addEventListener('click', () => { show(Number(button.dataset.step)); schedule(); });
+    });
+    schedule();
   }
+
+  const gallery = one('.classroom-marquee');
+  if (gallery) {
+    const [prev, next] = all('.gallery-tools button');
+    const cards = all('.classroom-shot');
+    const sync = () => {
+      prev.disabled = gallery.scrollLeft < 2;
+      next.disabled = gallery.scrollLeft + gallery.clientWidth >= gallery.scrollWidth - 2;
+    };
+    [prev, next].forEach(button => button.addEventListener('click', () => {
+      const stride = cards[1].offsetLeft - cards[0].offsetLeft;
+      gallery.scrollBy({left: Number(button.dataset.step) * stride, behavior: motion.matches ? 'instant' : 'smooth'});
+    }));
+    gallery.addEventListener('scroll', sync, {passive:true});
+    window.addEventListener('resize', sync);
+    sync();
+  }
+
+  if ('IntersectionObserver' in window && !motion.matches) {
+    const reveal = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const el = entry.target;
+        const order = [...el.parentElement.children].indexOf(el);
+        setTimeout(() => el.classList.remove('waiting'), (order % 3) * 75);
+        reveal.unobserve(el);
+      }
+    }, {rootMargin: '0px 0px 32px'});
+    all('.reveal').forEach(el => {
+      if (el.getBoundingClientRect().top < innerHeight) return;
+      el.classList.add('waiting');
+      reveal.observe(el);
+    });
+  }
+  if (matchMedia('(pointer:fine)').matches) {
+    all('.service').forEach(card => {
+      card.addEventListener('pointermove', e => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--x', (e.clientX - rect.left) + 'px');
+        card.style.setProperty('--y', (e.clientY - rect.top) + 'px');
+      });
+      card.addEventListener('pointerleave', () => card.style.removeProperty('--x'));
+    });
+  }
+  const progress = one('.progress');
+  const visual = one('.showcase');
+  const steps = all('.journey-step');
+  let pending = false;
+  function update() {
+    pending = false;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    let distance = Infinity, active;
+    for (const step of steps) {
+      const rect = step.getBoundingClientRect();
+      const delta = Math.abs(rect.top + rect.height / 2 - innerHeight / 2);
+      if (delta < distance) { active = step; distance = delta; }
+    }
+    steps.forEach(step => step.classList.toggle('highlight', step === active));
+    progress.style.transform = 'scaleX(' + (max > 0 ? scrollY / max : 0) + ')';
+    if (visual) visual.style.setProperty('--drift', (motion.matches || innerWidth < 951 ? 0 : Math.min(48, scrollY * .075)) + 'px');
+  }
+  function queue() {
+    if (!pending) requestAnimationFrame(update);
+    pending = true;
+  }
+  window.addEventListener('scroll', queue, {passive:true});
+  window.addEventListener('resize', queue);
+  update();
 
   // Contact form handler remains compatible with the existing Web3Forms setup.
   const form = document.getElementById('contactForm');

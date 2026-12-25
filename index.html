@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#08090b">
 <meta name="description" content="Apex Skill Hunt partners with colleges to deliver industry-focused aptitude, technical, coding and placement training. Learn. Practice. Get Placed.">
 <title>Apex Skill Hunt | Skills That Move Careers Forward</title>
-<link rel="icon" href="assets/apex-logo.png">
+<link rel="icon" href="assets/apex-logo.png?v=silver">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -25,79 +25,75 @@
   }
 })();
 </script>
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=silver2">
 </head>
-<body class="home-page">
-
-<div class="apex-welcome" id="apexWelcome" role="dialog" aria-label="Welcome to Apex Skill Hunt" aria-modal="true"><div class="welcome-grid" aria-hidden="true"></div><div class="welcome-halo halo-one" aria-hidden="true"></div><div class="welcome-halo halo-two" aria-hidden="true"></div><div class="welcome-content"><div class="welcome-mark"><span class="welcome-ring ring-outer"></span><span class="welcome-ring ring-inner"></span><img src="assets/apex-logo.png" alt="Apex Skill Hunt logo"></div><p class="welcome-kicker">TRAINING <span>·</span> TECHNOLOGY <span>·</span> PLACEMENT</p><h2>Welcome to <span>Apex Skill Hunt</span></h2><p class="welcome-subtitle">Where potential becomes progress.</p><div class="welcome-loader" aria-hidden="true"><span></span></div><button class="welcome-skip" id="welcomeSkip" type="button">ENTER WEBSITE <span>↗</span></button></div><div class="welcome-footer"><span>APEX SKILL HUNT</span><span>LEARN. PRACTICE. GET PLACED.</span></div></div>
-
-<div class="scroll-progress" aria-hidden="true"><span></span></div>
-<header class="site-header" id="header">
-  <div class="container nav">
-    <a class="brand" href="index.html" aria-label="Apex Skill Hunt home"><img src="assets/apex-logo.png" alt="Apex Skill Hunt"></a>
-    <button class="menu" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
-    <nav aria-label="Main navigation">
-      <a class="active" href="index.html">Home</a>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="container nav">
+  <a class="brand" href="index.html"><img src="assets/apex-logo.png?v=silver" width="68" height="48" alt=""><span>Apex <b>Skill Hunt</b></span></a>
+  <nav id="navigation" aria-label="Main navigation">
+      <a aria-current="page" href="index.html">Home</a>
       <a href="about.html">About Us</a>
       <a href="#services">Programs</a>
       <a href="#partners">Our Network</a>
       <a class="study-link" href="https://exams.apexskillhunt.in/?tab=study-materials">Study Materials <span aria-hidden="true">↗</span></a>
       <a class="mock-test-link" href="https://exams.apexskillhunt.in">Mock Test <span class="nav-arrow">↗</span></a>
-      <a class="nav-button" href="contact.html">Let's Talk <span>↗</span></a>
+      <a class="btn nav-button" href="contact.html">Let's Talk <span>↗</span></a>
     </nav>
-    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light mode" aria-pressed="false" title="Switch theme"><span class="theme-toggle-icon" aria-hidden="true">☼</span><span class="theme-toggle-label">Light mode</span></button>
-  </div>
-</header>
-<main>
-<section class="hero hero-modern" id="top">
-  <div class="hero-orb orb-one"></div><div class="hero-orb orb-two"></div>
-  <div class="container hero-inner">
-    <div class="hero-copy reveal">
-      <div class="eyebrow"><span class="eyebrow-dot"></span> TRAINING · TECHNOLOGY · PLACEMENT</div>
-      <h1>Build skills.<br>Unlock what's<br><span class="gradient-text">next?</span></h1>
-      <p class="hero-description">We help colleges turn potential into career readiness with practical training, smarter assessments and placement-focused learning.</p>
-      <div class="actions">
-        <a class="btn primary-btn" href="#services">Explore our programs <span>↗</span></a>
-        <a class="btn text-btn" href="contact.html">Partner with us <span>→</span></a>
-      </div>
-      <div class="hero-proof"><div class="proof-avatars"><span>A</span><span>S</span><span>T</span></div><div><strong>Built for the next generation</strong><small>College-focused. Outcome-driven.</small></div></div>
+  <button class="theme" data-theme-toggle aria-label="Switch theme"><span class="theme-toggle-icon">☾</span></button>
+  <button class="menu" aria-label="Toggle navigation" aria-controls="navigation" aria-expanded="false">☰</button>
+</div><div class="progress"></div></header>
+<main id="main">
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="pitch">
+      <div class="eyebrow">Campus placement training</div>
+      <h1>Learn.<br>Practice.<br><em>Get placed.<svg aria-hidden="true" viewBox="0 0 440 27"><path d="M4 22 Q166 -5 431 11 Q283 11 213 23" pathLength="1"/></svg></em></h1>
+      <p>Build your coding, aptitude and interview skills with Apex trainers, in the classroom and online.</p>
+      <div class="actions"><a class="btn" href="#services">Explore programs <span>↓</span></a><a class="btn secondary" href="contact.html">Partner with us <span>↗</span></a></div>
     </div>
-    <div class="hero-visual reveal delay-2" id="heroVisual" aria-label="Illustration of a connected learning and career journey">
-      <canvas id="apex3d" class="apex-3d-canvas" aria-hidden="true"></canvas><div class="visual-glow"></div>
-      <figure class="hero-image-frame"><img id="heroSlideshowImage" src="assets/apex-coding-workshop.png" alt="Apex Skill Hunt trainer teaching a coding workshop" fetchpriority="high"><figcaption class="hero-image-caption"><span>APEX SKILL HUNT</span><strong id="heroSlideshowCaption">Hands-on coding workshops</strong></figcaption></figure>
-      <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
-      <div class="float-card card-learning"><span class="float-icon purple">✳</span><span><strong>Learn with purpose</strong><small>Structured programs</small></span><i>↗</i></div>
-      <div class="float-card card-progress"><span class="progress-ring">✓</span><span><strong>Practice. Improve.</strong><small>Skills that stay with you</small></span></div>
-      <div class="floating-tag"><span class="tag-pulse"></span> CAREER-READY LEARNING</div>
-      <div class="visual-index"><span id="heroSlideCurrent">01</span> <span>/</span> 03</div>
+    <div class="showcase" role="region" aria-label="Training highlights">
+      <div class="orbit"></div>
+      <div class="stack"><div class="photos">
+        <figure class="slide current" aria-hidden="false"><img src="assets/apex-coding-workshop.png" alt="Trainer teaching a coding workshop" fetchpriority="high"><figcaption><small>01 / 03</small>Coding workshops</figcaption></figure>
+        <figure class="slide" aria-hidden="true"><img src="assets/apex-collaborative-coding.png" alt="Students collaborating on a coding exercise" fetchpriority="low"><figcaption><small>02 / 03</small>Team coding</figcaption></figure>
+        <figure class="slide" aria-hidden="true"><img src="assets/apex-mock-interview.png" alt="Student practicing a job interview" fetchpriority="low"><figcaption><small>03 / 03</small>Mock interviews</figcaption></figure>
+        <div class="tools slide-tools">
+<button aria-label="Previous photo" data-step="-1">←</button><button aria-label="Pause slideshow" class="pause">Ⅱ</button>
+<button aria-label="Next photo" data-step="1">→</button></div>
+      </div></div>
+      <div class="code" aria-hidden="true">&lt;/&gt;</div>
+      <svg class="spark" aria-hidden="true" viewBox="0 0 100 116"><defs><linearGradient id="sun" x2=".55" y2="1"><stop stop-color="#fff484"/><stop offset=".5" stop-color="#ffbc32"/><stop offset="1" stop-color="#ff6884"/></linearGradient></defs><path fill="url(#sun)" stroke="white" stroke-width="3" d="M50 4Q55 52 96 56Q55 60 50 112Q45 60 4 56Q45 52 50 4Z"/></svg>
+      <a class="quick" href="https://exams.apexskillhunt.in"><i>✓</i> Take a mock test ↗</a>
     </div>
   </div>
-  <div class="hero-bottom container"><span>SCROLL TO EXPLORE</span><div class="scroll-line"><span></span></div><span class="hero-bottom-note">A better way to prepare for what comes next.</span></div>
+  <div class="container hero-foot"><a href="#services"><span>↓</span> Scroll to explore</a><div>Aptitude <b>✦</b> Coding <b>✦</b> Interviews</div></div>
 </section>
-<section class="trust-strip" aria-label="Apex Skill Hunt focus areas"><div class="container trust-inner"><span>MADE FOR COLLEGES</span><b>Placement Training</b><i></i><b>Technical Skills</b><i></i><b>Mock Assessments</b><i></i><b>Career Readiness</b></div></section>
 <section class="section services services-modern" id="services">
   <div class="container">
-    <div class="section-head reveal"><div class="eyebrow">WHAT WE DO</div><h2>Practical learning.<br><span class="gradient-text">Measurable progress.</span></h2><p>Flexible training programs designed around your students, curriculum and placement goals.</p></div>
+    <div class="section-head reveal"><div class="eyebrow">WHAT WE DO</div><h2>Skills for <span class="gradient-text">every round.</span></h2><p>Flexible training programs designed around your students, curriculum and placement goals.</p></div>
     <div class="service-grid modern-service-grid">
-      <article class="service modern-service reveal tilt-card"><div class="service-top"><span class="service-icon icon-lilac">◈</span><span class="service-index">01 / 06</span></div><h3>Aptitude & Reasoning</h3><p>Build speed, accuracy and confidence in quantitative aptitude, logical reasoning and placement assessments.</p><a href="contact.html" aria-label="Ask about aptitude and reasoning training">Explore program <span>↗</span></a><div class="service-watermark">01</div></article>
-      <article class="service modern-service reveal tilt-card"><div class="service-top"><span class="service-icon icon-blue">Aa</span><span class="service-index">02 / 06</span></div><h3>Verbal & Communication</h3><p>Develop grammar, vocabulary, comprehension and the communication skills employers expect.</p><a href="contact.html" aria-label="Ask about verbal and communication training">Explore program <span>↗</span></a><div class="service-watermark">02</div></article>
-      <article class="service modern-service reveal tilt-card"><div class="service-top"><span class="service-icon icon-mint">⌘</span><span class="service-index">03 / 06</span></div><h3>Coding & Programming</h3><p>Turn concepts into code through programming fundamentals, DSA and guided coding practice.</p><a href="contact.html" aria-label="Ask about coding and programming training">Explore program <span>↗</span></a><div class="service-watermark">03</div></article>
-      <article class="service modern-service reveal tilt-card"><div class="service-top"><span class="service-icon icon-peach">⌁</span><span class="service-index">04 / 06</span></div><h3>Technical Training</h3><p>Hands-on, industry-oriented learning with practical exercises, projects and guided instruction.</p><a href="contact.html" aria-label="Ask about technical training">Explore program <span>↗</span></a><div class="service-watermark">04</div></article>
-      <article class="service modern-service reveal tilt-card"><div class="service-top"><span class="service-icon icon-sky">☁</span><span class="service-index">05 / 06</span></div><h3>Cloud & DevOps</h3><p>Explore AWS, Linux, Docker, Kubernetes, CI/CD and modern cloud engineering workflows.</p><a href="contact.html" aria-label="Ask about Cloud and DevOps training">Explore program <span>↗</span></a><div class="service-watermark">05</div></article>
-      <article class="service modern-service reveal tilt-card"><div class="service-top"><span class="service-icon icon-gold">↗</span><span class="service-index">06 / 06</span></div><h3>Placement Preparation</h3><p>Prepare with mock tests, interview practice, resume guidance and structured feedback.</p><a href="https://exams.apexskillhunt.in" aria-label="Open Apex Skill Hunt mock tests">Try mock tests <span>↗</span></a><div class="service-watermark">06</div></article>
+      <article class="service modern-service reveal tilt-card"><div class="service-top"><span class="service-icon icon-lilac"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 2h12v20H6z M9 6h6 M10 11h.2 M14 11h.2 M10 15h.2 M14 15h.2 M10 18h.2 M14 18h.2"/></svg></span><span class="service-index">01 / 06</span></div><h3>Aptitude & Reasoning</h3><p>Build speed, accuracy and confidence in quantitative aptitude, logical reasoning and placement assessments.</p><a href="contact.html" aria-label="Ask about aptitude and reasoning training">Explore program <span>↗</span></a></article>
+      <article class="service modern-service reveal tilt-card"><div class="service-top"><span class="service-icon icon-blue"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v13H9l-6 4z M7 9h10 M7 13h6"/></svg></span><span class="service-index">02 / 06</span></div><h3>Verbal & Communication</h3><p>Develop grammar, vocabulary, comprehension and the communication skills employers expect.</p><a href="contact.html" aria-label="Ask about verbal and communication training">Explore program <span>↗</span></a></article>
+      <article class="service modern-service reveal tilt-card"><div class="service-top"><span class="service-icon icon-mint"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6l-5 6 5 6 M17 6l5 6-5 6 M14 4l-4 16"/></svg></span><span class="service-index">03 / 06</span></div><h3>Coding & Programming</h3><p>Turn concepts into code through programming fundamentals, DSA and guided coding practice.</p><a href="contact.html" aria-label="Ask about coding and programming training">Explore program <span>↗</span></a></article>
+      <article class="service modern-service reveal tilt-card"><div class="service-top"><span class="service-icon icon-peach"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v14H2z M8 22h8 M12 18v4"/></svg></span><span class="service-index">04 / 06</span></div><h3>Technical Training</h3><p>Hands-on, industry-oriented learning with practical exercises, projects and guided instruction.</p><a href="contact.html" aria-label="Ask about technical training">Explore program <span>↗</span></a></article>
+      <article class="service modern-service reveal tilt-card"><div class="service-top"><span class="service-icon icon-sky"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18a4 4 0 010-8 6 6 0 0112-1 4.5 4.5 0 010 9z"/></svg></span><span class="service-index">05 / 06</span></div><h3>Cloud & DevOps</h3><p>Explore AWS, Linux, Docker, Kubernetes, CI/CD and modern cloud engineering workflows.</p><a href="contact.html" aria-label="Ask about Cloud and DevOps training">Explore program <span>↗</span></a></article>
+      <article class="service modern-service reveal tilt-card"><div class="service-top"><span class="service-icon icon-gold"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h18v14H3z M8 7V3h8v4 M3 12q9 4 18 0 M12 13v3"/></svg></span><span class="service-index">06 / 06</span></div><h3>Placement Preparation</h3><p>Prepare with mock tests, interview practice, resume guidance and structured feedback.</p><a href="https://exams.apexskillhunt.in" aria-label="Open Apex Skill Hunt mock tests">Try mock tests <span>↗</span></a></article>
     </div>
   </div>
 </section>
 <section class="section classroom-modern">
-  <div class="container"><div class="section-head reveal"><div class="eyebrow">APEX IN ACTION</div><h2>Learning is better<br><span class="gradient-text">when it comes to life.</span></h2><p>Real classroom moments. Shared questions. Skills built together.</p></div></div>
-  <div class="classroom-marquee" aria-label="Photos from Apex Skill Hunt classroom training sessions"><div class="marquee-track marquee-forward">
-    <figure class="classroom-shot"><img src="assets/classroom/classroom-01.jpg" alt="Students participating in an Apex Skill Hunt classroom training session" loading="lazy"><figcaption>Classroom learning <span>↗</span></figcaption></figure>
-    <figure class="classroom-shot"><img src="assets/classroom/classroom-02.jpg" alt="Trainer explaining aptitude concepts" loading="lazy"><figcaption>Aptitude in practice <span>↗</span></figcaption></figure>
-    <figure class="classroom-shot"><img src="assets/classroom/classroom-03.jpg" alt="Students attending a training session" loading="lazy"><figcaption>Focused learning <span>↗</span></figcaption></figure>
-    <figure class="classroom-shot"><img src="assets/classroom/classroom-04.jpg" alt="Trainer engaging with students" loading="lazy"><figcaption>Learning through discussion <span>↗</span></figcaption></figure>
-    <figure class="classroom-shot"><img src="assets/classroom/classroom-05.jpg" alt="Students participating in a session" loading="lazy"><figcaption>Active participation <span>↗</span></figcaption></figure>
-    <figure class="classroom-shot"><img src="assets/classroom/classroom-06.jpg" alt="Technical training in a classroom" loading="lazy"><figcaption>Technical exploration <span>↗</span></figcaption></figure>
-    <figure class="classroom-shot"><img src="assets/classroom/classroom-07.jpg" alt="Students learning together" loading="lazy"><figcaption>Growing together <span>↗</span></figcaption></figure>
+  <div class="container"><div class="section-head reveal"><div class="eyebrow">APEX IN ACTION</div><h2>Inside the <span class="gradient-text">classroom.</span></h2><div class="tools gallery-tools">
+<button aria-label="Previous photo" data-step="-1">←</button>
+<button aria-label="Next photo" data-step="1">→</button></div></div></div>
+  <div class="classroom-marquee" tabindex="0" role="region" aria-label="Photos from Apex Skill Hunt classroom training sessions"><div class="marquee-track marquee-forward">
+    <figure class="classroom-shot"><img src="assets/classroom/classroom-01.jpg" alt="Students participating in an Apex Skill Hunt classroom training session" loading="lazy"><figcaption>Classroom learning</figcaption></figure>
+    <figure class="classroom-shot"><img src="assets/classroom/classroom-02.jpg" alt="Trainer explaining aptitude concepts" loading="lazy"><figcaption>Aptitude in practice</figcaption></figure>
+    <figure class="classroom-shot"><img src="assets/classroom/classroom-03.jpg" alt="Students attending a training session" loading="lazy"><figcaption>Focused learning</figcaption></figure>
+    <figure class="classroom-shot"><img src="assets/classroom/classroom-04.jpg" alt="Trainer engaging with students" loading="lazy"><figcaption>Learning through discussion</figcaption></figure>
+    <figure class="classroom-shot"><img src="assets/classroom/classroom-05.jpg" alt="Students participating in a session" loading="lazy"><figcaption>Active participation</figcaption></figure>
+    <figure class="classroom-shot"><img src="assets/classroom/classroom-06.jpg" alt="Technical training in a classroom" loading="lazy"><figcaption>Technical exploration</figcaption></figure>
+    <figure class="classroom-shot"><img src="assets/classroom/classroom-07.jpg" alt="Students learning together" loading="lazy"><figcaption>Growing together</figcaption></figure>
   </div></div>
 </section>
 <section class="section journey-section">
@@ -112,22 +108,18 @@
 </section>
 
 <section class="section partners partners-modern" id="partners"><div class="container">
-  <div class="partner-block reveal"><div class="section-head compact"><div class="eyebrow">OUR INSTITUTIONAL NETWORK</div><h2>Built through <span class="gradient-text">partnership.</span></h2><p>We collaborate with institutions to support student development and placement readiness.</p></div>
+  <div class="partner-block reveal"><div class="section-head compact"><div class="eyebrow">OUR INSTITUTIONAL NETWORK</div><h2>Our <span class="gradient-text">college partners.</span></h2><p>We collaborate with institutions to support student development and placement readiness.</p></div>
     <div class="logo-grid college-grid"><div class="logo-card"><div class="logo-text vignan">VIGNAN LARA</div><small>Guntur, Andhra Pradesh</small></div><div class="logo-card"><div class="logo-text seat">SEAT</div><small>Tirupati, Andhra Pradesh</small></div><div class="logo-card"><div class="logo-text mmu">MMU</div><small>Mullana, Haryana</small></div><div class="logo-card"><div class="logo-text shiv">SHIV SHIVANI</div><small>Degree College</small></div></div>
   </div>
-  <div class="partner-block company-block reveal"><div class="section-head compact"><div class="eyebrow">CAREER LANDSCAPE</div><h2>Prepare for a world of <span class="gradient-text">opportunity.</span></h2><p>Our placement preparation is designed around the skills and assessments used across today's hiring landscape.</p></div><div class="logo-grid company-grid"><div class="logo-card company">TCS</div><div class="logo-card company">HCLTech</div><div class="logo-card company">Tech Mahindra</div><div class="logo-card company google">Google</div><div class="logo-card company amazon">amazon<span>smile</span></div><div class="logo-card company">Infosys</div><div class="logo-card company">Wipro</div><div class="logo-card company">Accenture</div><div class="logo-card company">Capgemini</div></div><p class="partner-note">Company names are illustrative of the broader placement landscape and do not imply affiliation or guaranteed placement.</p></div>
+  <div class="partner-block company-block reveal"><div class="section-head compact"><div class="eyebrow">CAREER LANDSCAPE</div><h2>Prepare for a world of <span class="gradient-text">opportunity.</span></h2><p>Our placement preparation is designed around the skills and assessments used across today's hiring landscape.</p></div><div class="logo-grid company-grid"><div class="logo-card company">TCS</div><div class="logo-card company">HCLTech</div><div class="logo-card company">Tech Mahindra</div><div class="logo-card company google">Google</div><div class="logo-card company amazon">Amazon</div><div class="logo-card company">Infosys</div><div class="logo-card company">Wipro</div><div class="logo-card company">Accenture</div><div class="logo-card company">Capgemini</div></div><p class="partner-note">Company names are illustrative of the broader placement landscape and do not imply affiliation or guaranteed placement.</p></div>
 </div></section>
-<section class="section experiences experiences-modern"><div class="container"><div class="section-head reveal"><div class="eyebrow">WHY APEX</div><h2>More than a session.<br><span class="gradient-text">A stronger foundation.</span></h2></div>
+<section class="section experiences experiences-modern"><div class="container"><div class="section-head reveal"><div class="eyebrow">WHY APEX</div><h2>Training built <span class="gradient-text">for your campus.</span></h2></div>
   <div class="benefit-grid"><article class="benefit-card reveal"><span>01</span><div class="benefit-icon">◎</div><h3>Designed around colleges</h3><p>Programs can be aligned to your students' level, timeline and placement priorities.</p></article><article class="benefit-card reveal"><span>02</span><div class="benefit-icon">✳</div><h3>Practice-led learning</h3><p>Students apply concepts through exercises, assessments and hands-on activities.</p></article><article class="benefit-card reveal"><span>03</span><div class="benefit-icon">↗</div><h3>Progress with direction</h3><p>A structured journey helps students understand what to learn and how to improve.</p></article></div>
 </div></section>
-<section class="cta cta-modern" id="contact"><div class="cta-shape shape-one"></div><div class="cta-shape shape-two"></div><div class="container cta-inner reveal"><div><div class="eyebrow">FOR COLLEGES & UNIVERSITIES</div><h2>Let's make the next<br><span>step count.</span></h2><p>Tell us about your institution and we'll help you explore a training program that fits.</p></div><a class="btn cta-button" href="contact.html">Discuss a program <span>↗</span></a></div></section>
+<section class="cta cta-modern" id="contact"><div class="cta-shape shape-one"></div><div class="cta-shape shape-two"></div><div class="container cta-inner reveal"><div><div class="eyebrow">FOR COLLEGES & UNIVERSITIES</div><h2>Plan your next<br><span>training program.</span></h2><p>Tell us about your institution and we'll help you explore a training program that fits.</p></div><a class="btn cta-button" href="contact.html">Discuss a program <span>↗</span></a></div></section>
+
 </main>
-<footer class="footer-modern"><div class="container footer-grid"><div class="footer-brand"><img src="assets/apex-logo.png" class="footer-logo" alt="Apex Skill Hunt"><p>Learn. Practice. Get Placed.</p><small>Building skills for a changing world.</small></div><div><h4>Explore</h4><a href="index.html">Home</a><a href="about.html">About Us</a><a href="#services">Programs</a><a href="#partners">Our Network</a></div><div><h4>Programs</h4><a href="#services">Aptitude & Reasoning</a><a href="#services">Technical Training</a><a href="#services">Cloud & DevOps</a><a href="https://exams.apexskillhunt.in">Mock Tests</a></div><div><h4>Get in touch</h4><a href="tel:+917095639653">+91 70956 39653</a><a href="tel:+919392198595">+91 93921 98595</a><a href="mailto:info@apexskillhunt.in">info@apexskillhunt.in</a><a href="https://apexskillhunt.in">apexskillhunt.in</a></div></div><div class="container copyright"><span>© 2026 Apex Skill Hunt. All rights reserved.</span><a href="#top">Back to top ↑</a></div></footer>
-<script>(()=>{const splash=document.getElementById('apexWelcome');if(!splash)return;const sessionKey='apexWelcomeShownThisSession';try{if(sessionStorage.getItem(sessionKey)==='1'){splash.remove();return}}catch(_){}const close=()=>{if(splash.classList.contains('is-leaving'))return;try{sessionStorage.setItem(sessionKey,'1')}catch(_){}splash.classList.add('is-leaving');window.setTimeout(()=>splash.remove(),900)};document.getElementById('welcomeSkip')?.addEventListener('click',close);window.setTimeout(close,3200);document.addEventListener('keydown',event=>{if(event.key==='Escape'||event.key==='Enter')close()})})();</script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
-<script src="script.js"></script>
-<script src="hero-slideshow.js" defer></script>
-<script type="module" src="cinematic.js"></script>
-<script src="theme.js" defer></script>
+<footer class="footer-modern"><div class="container footer-grid"><div class="footer-brand"><a class="brand" href="index.html"><img src="assets/apex-logo.png?v=silver" width="68" height="48" alt=""><span>Apex <b>Skill Hunt</b></span></a><p>Learn. Practice. Get Placed.</p><small><a href="contact.html">Contact us ↗</a></small></div><div><h4>Explore</h4><a href="index.html">Home</a><a href="about.html">About Us</a><a href="#services">Programs</a><a href="#partners">Our Network</a></div><div><h4>Programs</h4><a href="#services">Aptitude & Reasoning</a><a href="#services">Technical Training</a><a href="#services">Cloud & DevOps</a><a href="https://exams.apexskillhunt.in">Mock Tests</a><a href="https://exams.apexskillhunt.in/?tab=study-materials">Study Materials</a></div><div><h4>Get in touch</h4><a href="tel:+917095639653">+91 70956 39653</a><a href="tel:+919392198595">+91 93921 98595</a><a href="mailto:info@apexskillhunt.in">info@apexskillhunt.in</a><a href="https://apexskillhunt.in">apexskillhunt.in</a></div></div><div class="container copyright"><span>© 2026 Apex Skill Hunt. All rights reserved.</span><a href="#top">Back to top ↑</a></div></footer>
+<script src="theme.js?v=silver2"></script>
+<script src="script.js?v=silver2"></script>
 </body></html>
