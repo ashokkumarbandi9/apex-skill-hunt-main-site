@@ -55,7 +55,7 @@
       card.classList.remove('waiting');
       // Anchor on the untransformed grid so returning up the page follows the same path.
       gsap.fromTo(card, {
-        rotationX: -29, rotationY: i % 2 ? -11 : 11, z: -150,
+        transformPerspective: 1450, rotationX: -26, rotationY: i % 2 ? -9 : 9, z: -150,
         transformOrigin: '50% 100%', opacity: .45
       }, {
         rotationX: 0, rotationY: 0, z: 0, opacity: 1, ease: 'power2.out',
