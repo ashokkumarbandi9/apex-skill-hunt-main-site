@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#08090b">
+<meta name="theme-color" content="#17181b">
 <meta name="description" content="Apex Skill Hunt partners with colleges to deliver industry-focused aptitude, technical, coding and placement training. Learn. Practice. Get Placed.">
 <title>Apex Skill Hunt | Skills That Move Careers Forward</title>
 <link rel="icon" href="assets/apex-logo.png?v=silver">
@@ -14,23 +14,18 @@
 (() => {
   try {
     const saved = localStorage.getItem('apex-theme');
-    const choice = saved === 'light' || saved === 'dark' ? saved : 'system';
-    const systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-    document.documentElement.dataset.themeChoice = choice;
-    document.documentElement.dataset.theme = choice === 'system' ? (systemDark ? 'dark' : 'light') : choice;
+    document.documentElement.dataset.theme = saved === 'light' ? 'light' : 'dark';
   } catch (_) {
-    const dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-    document.documentElement.dataset.themeChoice = 'system';
-    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    document.documentElement.dataset.theme = 'dark';
   }
 })();
 </script>
-<link rel="stylesheet" href="styles.css?v=silver2">
+<link rel="stylesheet" href="styles.css?v=platinum3">
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="container nav">
-  <a class="brand" href="index.html"><img src="assets/apex-logo.png?v=silver" width="68" height="48" alt=""><span>Apex <b>Skill Hunt</b></span></a>
+  <a class="brand" href="index.html"><img src="assets/apex-logo.png?v=silver" width="68" height="48" alt=""><span>Apex <b>Skill Hunt</b><small>by Ashrebyte OPC Pvt Ltd</small></span></a>
   <nav id="navigation" aria-label="Main navigation">
       <a aria-current="page" href="index.html">Home</a>
       <a href="about.html">About Us</a>
@@ -54,6 +49,7 @@
     </div>
     <div class="showcase" role="region" aria-label="Training highlights">
       <div class="orbit"></div>
+      <div aria-hidden="true" class="backplate"></div>
       <div class="stack"><div class="photos">
         <figure class="slide current" aria-hidden="false"><img src="assets/apex-coding-workshop.png" alt="Trainer teaching a coding workshop" fetchpriority="high"><figcaption><small>01 / 03</small>Coding workshops</figcaption></figure>
         <figure class="slide" aria-hidden="true"><img src="assets/apex-collaborative-coding.png" alt="Students collaborating on a coding exercise" fetchpriority="low"><figcaption><small>02 / 03</small>Team coding</figcaption></figure>
@@ -63,7 +59,7 @@
 <button aria-label="Next photo" data-step="1">→</button></div>
       </div></div>
       <div class="code" aria-hidden="true">&lt;/&gt;</div>
-      <svg class="spark" aria-hidden="true" viewBox="0 0 100 116"><defs><linearGradient id="sun" x2=".55" y2="1"><stop stop-color="#fff484"/><stop offset=".5" stop-color="#ffbc32"/><stop offset="1" stop-color="#ff6884"/></linearGradient></defs><path fill="url(#sun)" stroke="white" stroke-width="3" d="M50 4Q55 52 96 56Q55 60 50 112Q45 60 4 56Q45 52 50 4Z"/></svg>
+      <svg class="spark" aria-hidden="true" viewBox="0 0 100 116"><defs><linearGradient id="sun" x2=".55" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#d5d9de"/><stop offset="1" stop-color="#737b85"/></linearGradient></defs><path fill="url(#sun)" stroke="white" stroke-width="3" d="M50 4Q55 52 96 56Q55 60 50 112Q45 60 4 56Q45 52 50 4Z"/></svg>
       <a class="quick" href="https://exams.apexskillhunt.in"><i>✓</i> Take a mock test ↗</a>
     </div>
   </div>
@@ -98,7 +94,13 @@
 </section>
 <section class="section journey-section">
   <div class="container journey-grid">
-    <div class="journey-copy reveal"><div class="eyebrow">THE APEX METHOD</div><h2>A clear path from<br><span class="gradient-text">learning to doing.</span></h2><p>Students learn more when every concept connects to a real task. Our approach combines expert-led sessions with practice, feedback and placement-focused preparation.</p><a class="inline-link" href="about.html">Get to know Apex <span>↗</span></a></div>
+    <div class="journey-copy"><div class="eyebrow">THE APEX METHOD</div><h2>Learn by <span class="gradient-text">doing.</span></h2><p>Each session pairs a concept with a task, then gives students feedback they can use in the next round.</p><a class="inline-link" href="about.html">Get to know Apex <span>↗</span></a>
+      <div class="gyroscope" aria-hidden="true">
+        <div class="rings"><i></i><i></i><i></i></div>
+        <canvas width="480" height="480"></canvas>
+        <div class="hub"><img src="assets/apex-logo.png?v=silver" loading="lazy" alt=""></div>
+      </div>
+    </div>
     <div class="journey-steps">
       <article class="journey-step reveal"><div class="step-number">01</div><div class="step-line"></div><div><span>FOUNDATION</span><h3>Learn the fundamentals</h3><p>Structured sessions that make essential concepts clear and approachable.</p></div><div class="step-symbol">◌</div></article>
       <article class="journey-step reveal"><div class="step-number">02</div><div class="step-line"></div><div><span>APPLICATION</span><h3>Practice with purpose</h3><p>Exercises, coding challenges and mock assessments reinforce every lesson.</p></div><div class="step-symbol">⌘</div></article>
@@ -119,7 +121,10 @@
 <section class="cta cta-modern" id="contact"><div class="cta-shape shape-one"></div><div class="cta-shape shape-two"></div><div class="container cta-inner reveal"><div><div class="eyebrow">FOR COLLEGES & UNIVERSITIES</div><h2>Plan your next<br><span>training program.</span></h2><p>Tell us about your institution and we'll help you explore a training program that fits.</p></div><a class="btn cta-button" href="contact.html">Discuss a program <span>↗</span></a></div></section>
 
 </main>
-<footer class="footer-modern"><div class="container footer-grid"><div class="footer-brand"><a class="brand" href="index.html"><img src="assets/apex-logo.png?v=silver" width="68" height="48" alt=""><span>Apex <b>Skill Hunt</b></span></a><p>Learn. Practice. Get Placed.</p><small><a href="contact.html">Contact us ↗</a></small></div><div><h4>Explore</h4><a href="index.html">Home</a><a href="about.html">About Us</a><a href="#services">Programs</a><a href="#partners">Our Network</a></div><div><h4>Programs</h4><a href="#services">Aptitude & Reasoning</a><a href="#services">Technical Training</a><a href="#services">Cloud & DevOps</a><a href="https://exams.apexskillhunt.in">Mock Tests</a><a href="https://exams.apexskillhunt.in/?tab=study-materials">Study Materials</a></div><div><h4>Get in touch</h4><a href="tel:+917095639653">+91 70956 39653</a><a href="tel:+919392198595">+91 93921 98595</a><a href="mailto:info@apexskillhunt.in">info@apexskillhunt.in</a><a href="https://apexskillhunt.in">apexskillhunt.in</a></div></div><div class="container copyright"><span>© 2026 Apex Skill Hunt. All rights reserved.</span><a href="#top">Back to top ↑</a></div></footer>
-<script src="theme.js?v=silver2"></script>
-<script src="script.js?v=silver2"></script>
+<footer class="footer-modern"><div class="container footer-grid"><div class="footer-brand"><a class="brand" href="index.html"><img src="assets/apex-logo.png?v=silver" width="68" height="48" alt=""><span>Apex <b>Skill Hunt</b><small>by Ashrebyte OPC Pvt Ltd</small></span></a><p>Learn. Practice. Get Placed.</p><small><a href="contact.html">Contact us ↗</a></small></div><div><h4>Explore</h4><a href="index.html">Home</a><a href="about.html">About Us</a><a href="#services">Programs</a><a href="#partners">Our Network</a></div><div><h4>Programs</h4><a href="#services">Aptitude & Reasoning</a><a href="#services">Technical Training</a><a href="#services">Cloud & DevOps</a><a href="https://exams.apexskillhunt.in">Mock Tests</a><a href="https://exams.apexskillhunt.in/?tab=study-materials">Study Materials</a></div><div><h4>Get in touch</h4><a href="tel:+917095639653">+91 70956 39653</a><a href="tel:+919392198595">+91 93921 98595</a><a href="mailto:info@apexskillhunt.in">info@apexskillhunt.in</a><a href="https://apexskillhunt.in">apexskillhunt.in</a></div></div><div class="container copyright"><span>© 2026 Apex Skill Hunt. All rights reserved.</span><a href="#top">Back to top ↑</a></div></footer>
+<script src="theme.js?v=platinum3"></script>
+<script src="script.js?v=platinum3"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script defer src="cinematic.js?v=platinum3"></script>
 </body></html>
