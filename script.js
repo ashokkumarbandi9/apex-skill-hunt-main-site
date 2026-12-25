@@ -11,7 +11,7 @@
   }
   menu.addEventListener('click', () => {
     setMenu(!nav.classList.contains('open'));
-    if (nav.classList.contains('open')) nav.querySelector('a').focus();
+    if (nav.classList.contains('open')) nav.querySelector('a').focus({preventScroll:true});
   });
   document.addEventListener('click', e => {
     if (!menu.contains(e.target)) setMenu(false);
