@@ -77,6 +77,12 @@
         reveal.unobserve(el);
       }
     }, {rootMargin: '0px 0px 32px'});
+    motion.addEventListener('change', () => {
+      if (motion.matches) {
+        reveal.disconnect();
+        all('.waiting').forEach(el => el.classList.remove('waiting'));
+      }
+    });
     all('.reveal').forEach(el => {
       if (el.getBoundingClientRect().top < innerHeight) return;
       el.classList.add('waiting');
@@ -93,8 +99,8 @@
       card.addEventListener('pointerleave', () => card.style.removeProperty('--x'));
     });
   }
+  // Keep controls and the gallery independent of animation dependencies.
   const progress = one('.progress');
-  const visual = one('.showcase');
   const steps = all('.journey-step');
   let pending = false;
   function update() {
@@ -108,7 +114,6 @@
     }
     steps.forEach(step => step.classList.toggle('highlight', step === active));
     progress.style.transform = 'scaleX(' + (max > 0 ? scrollY / max : 0) + ')';
-    if (visual) visual.style.setProperty('--drift', (motion.matches || innerWidth < 951 ? 0 : Math.min(48, scrollY * .075)) + 'px');
   }
   function queue() {
     if (!pending) requestAnimationFrame(update);

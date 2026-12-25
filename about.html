@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#08090b">
+<meta name="theme-color" content="#17181b">
 <meta name="description" content="Apex Skill Hunt partners with colleges to deliver industry-focused aptitude, technical, coding and placement training. Learn. Practice. Get Placed.">
 <title>About Us | Apex Skill Hunt</title>
 <link rel="icon" href="assets/apex-logo.png?v=silver">
@@ -14,23 +14,18 @@
 (() => {
   try {
     const saved = localStorage.getItem('apex-theme');
-    const choice = saved === 'light' || saved === 'dark' ? saved : 'system';
-    const systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-    document.documentElement.dataset.themeChoice = choice;
-    document.documentElement.dataset.theme = choice === 'system' ? (systemDark ? 'dark' : 'light') : choice;
+    document.documentElement.dataset.theme = saved === 'light' ? 'light' : 'dark';
   } catch (_) {
-    const dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-    document.documentElement.dataset.themeChoice = 'system';
-    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    document.documentElement.dataset.theme = 'dark';
   }
 })();
 </script>
-<link rel="stylesheet" href="styles.css?v=silver2">
+<link rel="stylesheet" href="styles.css?v=platinum1">
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="container nav">
-  <a class="brand" href="index.html"><img src="assets/apex-logo.png?v=silver" width="68" height="48" alt=""><span>Apex <b>Skill Hunt</b></span></a>
+  <a class="brand" href="index.html"><img src="assets/apex-logo.png?v=silver" width="68" height="48" alt=""><span>Apex <b>Skill Hunt</b><small>by Ashrebyte OPC Pvt Ltd</small></span></a>
   <nav id="navigation" aria-label="Main navigation">
       <a href="index.html">Home</a>
       <a aria-current="page" href="about.html">About Us</a>
@@ -99,7 +94,10 @@
 
 
 </main>
-<footer class="footer-modern"><div class="container footer-grid"><div class="footer-brand"><a class="brand" href="index.html"><img src="assets/apex-logo.png?v=silver" width="68" height="48" alt=""><span>Apex <b>Skill Hunt</b></span></a><p>Learn. Practice. Get Placed.</p><small><a href="contact.html">Contact us ↗</a></small></div><div><h4>Explore</h4><a href="index.html">Home</a><a href="about.html">About Us</a><a href="index.html#services">Programs</a><a href="index.html#partners">Our Network</a></div><div><h4>Programs</h4><a href="index.html#services">Aptitude & Reasoning</a><a href="index.html#services">Technical Training</a><a href="index.html#services">Cloud & DevOps</a><a href="https://exams.apexskillhunt.in">Mock Tests</a><a href="https://exams.apexskillhunt.in/?tab=study-materials">Study Materials</a></div><div><h4>Get in touch</h4><a href="tel:+917095639653">+91 70956 39653</a><a href="tel:+919392198595">+91 93921 98595</a><a href="mailto:info@apexskillhunt.in">info@apexskillhunt.in</a><a href="https://apexskillhunt.in">apexskillhunt.in</a></div></div><div class="container copyright"><span>© 2026 Apex Skill Hunt. All rights reserved.</span><a href="#top">Back to top ↑</a></div></footer>
-<script src="theme.js?v=silver2"></script>
-<script src="script.js?v=silver2"></script>
+<footer class="footer-modern"><div class="container footer-grid"><div class="footer-brand"><a class="brand" href="index.html"><img src="assets/apex-logo.png?v=silver" width="68" height="48" alt=""><span>Apex <b>Skill Hunt</b><small>by Ashrebyte OPC Pvt Ltd</small></span></a><p>Learn. Practice. Get Placed.</p><small><a href="contact.html">Contact us ↗</a></small></div><div><h4>Explore</h4><a href="index.html">Home</a><a href="about.html">About Us</a><a href="index.html#services">Programs</a><a href="index.html#partners">Our Network</a></div><div><h4>Programs</h4><a href="index.html#services">Aptitude & Reasoning</a><a href="index.html#services">Technical Training</a><a href="index.html#services">Cloud & DevOps</a><a href="https://exams.apexskillhunt.in">Mock Tests</a><a href="https://exams.apexskillhunt.in/?tab=study-materials">Study Materials</a></div><div><h4>Get in touch</h4><a href="tel:+917095639653">+91 70956 39653</a><a href="tel:+919392198595">+91 93921 98595</a><a href="mailto:info@apexskillhunt.in">info@apexskillhunt.in</a><a href="https://apexskillhunt.in">apexskillhunt.in</a></div></div><div class="container copyright"><span>© 2026 Apex Skill Hunt. All rights reserved.</span><a href="#top">Back to top ↑</a></div></footer>
+<script src="theme.js?v=platinum1"></script>
+<script src="script.js?v=platinum1"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script defer src="cinematic.js?v=platinum1"></script>
 </body></html>

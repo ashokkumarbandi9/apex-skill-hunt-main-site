@@ -1,178 +1,220 @@
-/*
- * Apex Skill Hunt cinematic interactions
- * Three.js WebGL hero object + GSAP/ScrollTrigger scroll choreography.
- * External libraries load from CDN; reduced-motion and WebGL fallback supported.
- */
+// Scroll-linked presentation only. Navigation, form and galleries run in script.js.
 (() => {
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const canvas = document.getElementById('apex3d');
-  const hero = document.querySelector('.hero');
-  const visual = document.getElementById('heroVisual');
+  const {gsap, ScrollTrigger} = window;
+  if (!gsap || !ScrollTrigger || !('IntersectionObserver' in window)) return;
+  gsap.registerPlugin(ScrollTrigger);
+  const one = selector => document.querySelector(selector);
+  const media = gsap.matchMedia();
 
-  // GSAP scroll choreography: section entrances, service card stagger, subtle hero drift.
-  const bootGSAP = () => {
-    if (!window.gsap || reduceMotion) return;
-    const gsap = window.gsap;
-    if (window.ScrollTrigger) gsap.registerPlugin(window.ScrollTrigger);
+  media.add('(prefers-reduced-motion: no-preference)', () => {
+    const root = document.documentElement;
+    root.classList.add('depth');
+    const showcase = one('.showcase');
+    const stage = one('.gyroscope');
+    const cleanup = [];
+    if (showcase) {
+      // Keep the foreground controls on the photo while the two planes separate.
+      const hero = gsap.timeline({
+        defaults: {ease: 'none', duration: 1},
+        scrollTrigger: {
+          trigger: showcase, start: 'top 23%', end: 'bottom top',
+          scrub: 0.48, invalidateOnRefresh: true
+        }
+      });
+      hero.to('.stack', {rotationX: 24, rotationY: -24, rotation: 11,
+          z: -110, yPercent: 13, transformPerspective: 1100, '--glint': '0%'}, 0)
+        .to('.backplate', {rotation: -29, rotationY: 32, rotationX: -14,
+          yPercent: 7, xPercent: -3, z: -190, transformPerspective: 1100}, 0)
+        .to('.orbit', {rotation: 32, rotationX: 56, scale: 1.14}, 0)
+        .to('.quick', {yPercent: -85, rotation: -9, z: 55}, 0)
+        .to('.code', {yPercent: 40, rotation: -48, z: 80}, 0)
+        .to('.spark', {rotation: 130, yPercent: 52}, 0);
 
-    // Existing .reveal observer remains as a no-library fallback.
-    document.querySelectorAll('.section-head, .journey-step, .partner-block, .benefit-card, .team-card').forEach((el) => {
-      if (el.dataset.gsapReady) return;
-      el.dataset.gsapReady = 'true';
-      gsap.fromTo(el, {y: 34, opacity: 0}, {
-        y: 0, opacity: 1, duration: .85, ease: 'power3.out',
-        scrollTrigger: {trigger: el, start: 'top 88%', once: true}
+      // Use the camera plane for pointer input so it does not fight scroll transforms.
+      if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
+        const x = gsap.quickTo(showcase, 'rotationX', {duration:.65, ease:'power3.out'});
+        const y = gsap.quickTo(showcase, 'rotationY', {duration:.65, ease:'power3.out'});
+        const move = event => {
+          const rect = showcase.getBoundingClientRect();
+          x(8 * (.5 - (event.clientY - rect.top) / rect.height));
+          y(11 * ((event.clientX - rect.left) / rect.width - .5));
+        };
+        const reset = () => { x(0); y(0); };
+        showcase.addEventListener('pointermove', move);
+        showcase.addEventListener('pointerleave', reset);
+        cleanup.push(() => {
+          showcase.removeEventListener('pointermove', move);
+          showcase.removeEventListener('pointerleave', reset);
+        });
+      }
+    }
+
+    const cards = gsap.utils.toArray('.service, .benefit-card, .team-card, .journey-step, .pop');
+    cards.forEach((card, i) => {
+      card.classList.remove('waiting');
+      // Anchor on the untransformed grid so returning up the page follows the same path.
+      gsap.fromTo(card, {
+        rotationX: -29, rotationY: i % 2 ? -11 : 11, z: -150,
+        transformOrigin: '50% 100%', opacity: .45
+      }, {
+        rotationX: 0, rotationY: 0, z: 0, opacity: 1, ease: 'power2.out',
+        scrollTrigger: {
+          trigger: card.parentElement,
+          start: () => 'top+=' + card.offsetTop + ' 102%',
+          end: () => 'top+=' + card.offsetTop + ' 63%',
+          scrub: .36, invalidateOnRefresh: true
+        }
       });
     });
-    const cards = gsap.utils.toArray('.modern-service');
-    if (cards.length) {
-      gsap.fromTo(cards, {y: 46, opacity: 0, rotateX: 5}, {
-        y: 0, opacity: 1, rotateX: 0, duration: .8, stagger: .1, ease: 'power3.out',
-        scrollTrigger: {trigger: '.modern-service-grid', start: 'top 82%', once: true}
+
+    const gallery = one('.classroom-marquee');
+    if (gallery) {
+      const photos = gsap.utils.toArray('.classroom-shot');
+      gsap.fromTo('.marquee-track', {
+        transformPerspective: 1300, rotationX: 35, transformOrigin: '0 100%'
+      }, {
+        rotationX: 0, ease: 'none',
+        scrollTrigger: {trigger: gallery, start:'top bottom', end:'top 45%', scrub:.5}
       });
-    }
-    if (hero && visual && window.ScrollTrigger) {
-      gsap.to(visual, {
-        y: 70, ease: 'none',
-        scrollTrigger: {trigger: hero, start: 'top top', end: 'bottom top', scrub: .7}
-      });
-    }
-  };
-
-  const bootThree = async () => {
-    if (!canvas || reduceMotion) return;
-    try {
-      const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js');
-      const renderer = new THREE.WebGLRenderer({canvas, alpha:true, antialias:true, powerPreference:'low-power'});
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.7));
-      renderer.setSize(canvas.clientWidth || 600, canvas.clientHeight || 520, false);
-      renderer.setClearColor(0x000000, 0);
-      renderer.outputColorSpace = THREE.SRGBColorSpace;
-
-      const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(34, 1, .1, 100);
-      camera.position.set(0, 0, 8.4);
-
-      const group = new THREE.Group();
-      scene.add(group);
-
-      // A polished, sculptural gold torus knot with a fine wireframe shell.
-      const knotGeo = new THREE.TorusKnotGeometry(1.18, .035, 220, 12, 2, 3);
-      const goldMat = new THREE.MeshStandardMaterial({
-        color: 0xe8bd68, metalness: .88, roughness: .22,
-        emissive: 0x4d2e06, emissiveIntensity: .36
-      });
-      const knot = new THREE.Mesh(knotGeo, goldMat);
-      group.add(knot);
-
-      const wire = new THREE.Mesh(
-        new THREE.TorusKnotGeometry(1.2, .008, 160, 5, 2, 3),
-        new THREE.MeshBasicMaterial({color:0xffe6a6, transparent:true, opacity:.65})
-      );
-      wire.scale.setScalar(1.035);
-      group.add(wire);
-
-      // Three orbital rings create the layered, premium product-render feel.
-      const ringMat = new THREE.MeshBasicMaterial({color:0xd9b46a, transparent:true, opacity:.44});
-      const ring1 = new THREE.Mesh(new THREE.TorusGeometry(1.85, .008, 8, 150), ringMat);
-      ring1.rotation.set(.9, .4, -.35); ring1.scale.set(1.18, .64, 1); group.add(ring1);
-      const ring2 = new THREE.Mesh(new THREE.TorusGeometry(2.12, .006, 8, 150),
-        new THREE.MeshBasicMaterial({color:0x9aa8c4, transparent:true, opacity:.34}));
-      ring2.rotation.set(.3, 1.0, .7); ring2.scale.set(.78, 1.1, 1); group.add(ring2);
-
-      // Dust particles are restrained and low-cost, not a heavy full-screen effect.
-      const count = 460, positions = new Float32Array(count * 3);
-      for (let i=0; i<count; i++) {
-        const radius = 1.7 + Math.random() * 2.5;
-        const theta = Math.random() * Math.PI * 2;
-        const phi = Math.acos(2 * Math.random() - 1);
-        positions[i*3] = radius * Math.sin(phi) * Math.cos(theta);
-        positions[i*3+1] = radius * Math.sin(phi) * Math.sin(theta);
-        positions[i*3+2] = radius * Math.cos(phi);
-      }
-      const particleGeo = new THREE.BufferGeometry();
-      particleGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-      const particles = new THREE.Points(particleGeo, new THREE.PointsMaterial({
-        color:0xf1d69b, size:.018, transparent:true, opacity:.72, sizeAttenuation:true
-      }));
-      group.add(particles);
-
-      scene.add(new THREE.AmbientLight(0xffffff, 1.5));
-      const keyLight = new THREE.PointLight(0xffd487, 34, 18);
-      keyLight.position.set(3, 3, 4); scene.add(keyLight);
-      const rimLight = new THREE.PointLight(0x8b9bc4, 20, 15);
-      rimLight.position.set(-3, -2, -2); scene.add(rimLight);
-
-      let pointerX = 0, pointerY = 0, scrollProgress = 0;
-      const onPointer = (event) => {
-        if (!visual || window.matchMedia('(pointer: coarse)').matches) return;
-        const rect = visual.getBoundingClientRect();
-        pointerX = ((event.clientX - rect.left) / rect.width - .5) * .6;
-        pointerY = ((event.clientY - rect.top) / rect.height - .5) * .5;
-      };
-      visual?.addEventListener('pointermove', onPointer, {passive:true});
-      visual?.addEventListener('pointerleave', () => {pointerX=0;pointerY=0;}, {passive:true});
-
-      const resize = () => {
-        const width = Math.max(1, canvas.clientWidth || visual?.clientWidth || 600);
-        const height = Math.max(1, canvas.clientHeight || visual?.clientHeight || 500);
-        renderer.setSize(width, height, false);
-        camera.aspect = width / height;
-        camera.updateProjectionMatrix();
-        const narrow = window.innerWidth < 760;
-        camera.position.z = narrow ? 9.4 : 8.4;
-        group.scale.setScalar(narrow ? .77 : 1);
-      };
-      resize();
-      window.addEventListener('resize', resize, {passive:true});
-
-      if (window.gsap && window.ScrollTrigger) {
-        window.gsap.registerPlugin(window.ScrollTrigger);
-        window.gsap.to({p:0}, {
-          p:1, ease:'none',
-          onUpdate:function(){scrollProgress=this.targets()[0].p;},
-          scrollTrigger:{trigger:hero || document.body,start:'top top',end:'bottom top',scrub:1}
+      // Aim the side photos toward the center as visitors swipe in either direction.
+      const curve = () => {
+        const center = gallery.scrollLeft + gallery.clientWidth / 2;
+        photos.forEach(photo => {
+          const delta = (photo.offsetLeft + photo.offsetWidth / 2 - center) / gallery.clientWidth;
+          const tilt = gsap.utils.clamp(-1, 1, delta);
+          gsap.set(photo, {transformPerspective: 1000, rotationY: -tilt * 21,
+            scale: 1 - Math.abs(tilt) * .075});
         });
-      } else {
-        window.addEventListener('scroll', () => {
-          const max = Math.max(1, hero?.offsetHeight || 1);
-          scrollProgress = Math.min(1, Math.max(0, window.scrollY / max));
-        }, {passive:true});
-      }
-
-      let raf = 0, active = true;
-      const observer = new IntersectionObserver(entries => { active = entries.some(e=>e.isIntersecting); });
-      if (visual) observer.observe(visual);
-      const render = (time) => {
-        raf = requestAnimationFrame(render);
-        if (!active && document.visibilityState !== 'visible') return;
-        const t = time * .00022;
-        group.rotation.y += (pointerX * .75 + scrollProgress * 1.8 + t - group.rotation.y) * .035;
-        group.rotation.x += (pointerY * .6 + Math.sin(t * 2) * .07 - group.rotation.x) * .035;
-        knot.rotation.x = Math.sin(t * 1.4) * .16;
-        knot.rotation.z = Math.cos(t) * .12;
-        wire.rotation.y = -t * 1.5;
-        ring1.rotation.z += .0015;
-        ring2.rotation.x -= .0011;
-        particles.rotation.y = t * .22 + scrollProgress * .4;
-        renderer.render(scene, camera);
       };
-      render(0);
-      document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'hidden') cancelAnimationFrame(raf);
-        else render(0);
+      let frame;
+      function draw() { cancelAnimationFrame(frame); frame = requestAnimationFrame(curve); }
+      gallery.addEventListener('scroll', draw, {passive:true});
+      window.addEventListener('resize', draw);
+      curve();
+      cleanup.push(() => {
+        cancelAnimationFrame(frame);
+        window.removeEventListener('resize', draw);
+        gallery.removeEventListener('scroll', draw);
+        photos.forEach(photo => photo.style.removeProperty('transform'));
       });
-    } catch (error) {
-      // If WebGL/CDN is unavailable, existing CSS orbits and photo remain the fallback.
-      canvas.style.display = 'none';
-      console.warn('3D hero fallback active:', error);
     }
-  };
 
-  // GSAP scripts are defer-loaded; wait for them without blocking the rest of the site.
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => { bootGSAP(); bootThree(); }, {once:true});
-  } else {
-    bootGSAP(); bootThree();
+    if (stage) cleanup.push(animateRings(stage));
+    return () => {
+      root.classList.remove('depth');
+      cleanup.forEach(fn => fn());
+    };
+  });
+
+  function animateRings(stage) {
+    const rings = stage.querySelector('.rings');
+    const canvas = stage.querySelector('canvas');
+    const progress = {value: 0};
+    let active = true, model;
+    function paint() {
+      const t = progress.value;
+      if (model) model.render(t);
+      else rings.style.setProperty('--angle', (28 + t * 300) + 'deg');
+    }
+    gsap.to(progress, {
+      value: 1, ease: 'none', onUpdate: paint,
+      scrollTrigger: {
+        trigger: '.journey-grid', start: 'top 75%', end: 'bottom 18%', scrub: .45
+      }
+    });
+    // Load the renderer only near the section. The CSS rings work without WebGL.
+    async function load() {
+      if (!window.WebGL2RenderingContext) return;
+      try {
+        const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js');
+        if (!active) return;
+        const context = canvas.getContext('webgl2', {alpha:true, antialias:true, powerPreference:'low-power'});
+        if (!context) return;
+        model = createInstrument(THREE, canvas, context);
+        paint();
+        rings.hidden = true;
+      } catch {
+        fallback();
+      }
+    }
+    function fallback() {
+      rings.hidden = false;
+      model?.dispose();
+      model = null;
+      paint();
+    }
+    canvas.addEventListener('webglcontextlost', fallback);
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        observer.disconnect();
+        load();
+      }
+    }, {rootMargin:'750px'});
+    observer.observe(stage);
+    return () => {
+      active = false;
+      observer.disconnect();
+      canvas.removeEventListener('webglcontextlost', fallback);
+      fallback();
+      rings.style.removeProperty('--angle');
+    };
+  }
+
+  // Three concentric, bevelled metal bands. A procedural studio reflection keeps the
+  // polished edges lit as the gimbals turn without a texture download or idle render loop.
+  function createInstrument(T, canvas, context) {
+    const renderer = new T.WebGLRenderer({canvas, context, alpha:true, antialias:true});
+    renderer.setSize(640, 640, false);
+    const scene = new T.Scene();
+    const camera = new T.PerspectiveCamera(32, 1, .1, 24);
+    camera.position.z = 8;
+    const material = new T.ShaderMaterial({
+      vertexShader: `
+        varying vec3 n;
+        varying vec3 eye;
+        void main() {
+          vec4 view = modelViewMatrix * vec4(position, 1.);
+          eye = -view.xyz;
+          n = normalMatrix * normal;
+          gl_Position = projectionMatrix * view;
+        }`,
+      fragmentShader: `
+        varying vec3 n;
+        varying vec3 eye;
+        void main() {
+          vec3 N = normalize(n);
+          vec3 V = normalize(eye);
+          vec3 r = reflect(-V, N);
+          float soft = .5 + .5*sin(6.*r.y + 3.*r.x);
+          float strip = pow(abs(sin(5.*r.x - 3.*r.y + 2.*r.z)), 14.);
+          float rim = pow(1. - max(dot(N,V),0.), 3.);
+          float light = .18 + .48*soft + .36*strip + .48*rim + .18*max(N.y,0.);
+          gl_FragColor = vec4(vec3(.95,.975,1.) * light, 1.);
+        }`
+    });
+    const bands = [1.98, 1.65, 1.32].map(radius => {
+      const profile = [[-.085,-.06],[-.055,-.095],[.055,-.095],[.085,-.06],
+        [.085,.06],[.055,.095],[-.055,.095],[-.085,.06],[-.085,-.06]];
+      const geometry = new T.LatheGeometry(profile.map(([x,y]) => new T.Vector2(radius+x,y)), 144);
+      geometry.rotateX(Math.PI / 2);
+      const mesh = new T.Mesh(geometry, material);
+      scene.add(mesh);
+      return mesh;
+    });
+    return {
+      render(t) {
+        const phase = t * Math.PI * 2;
+        bands.forEach((band, i) => {
+          const angle = phase * (1 + .28*i) + i*2.1;
+          band.rotation.set(.84*Math.sin(angle), .88*Math.cos(angle), angle*.7, 'ZXY');
+        });
+        renderer.render(scene, camera);
+      },
+      dispose() {
+        bands.forEach(band => band.geometry.dispose());
+        material.dispose();
+        renderer.dispose();
+      }
+    };
   }
 })();
