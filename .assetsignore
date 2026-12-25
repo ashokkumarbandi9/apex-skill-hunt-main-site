@@ -1,0 +1,12 @@
+# The site is served from the repository root. Only publish the site files.
+/*
+!/assets/
+!/index.html
+!/about.html
+!/contact.html
+!/sitemap.xml
+!/styles.css
+!/cinematic.js
+!/hero-slideshow.js
+!/script.js
+!/theme.js
