@@ -1,0 +1,138 @@
+/* The static layout is also used for reduced motion and short viewports. */
+.programs {position:relative;background:var(--bg)}
+.program-head {display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:24px}
+.program-head h2 {font-size:clamp(20px,1.7vw,30px);letter-spacing:-.035em}
+.program-head a {font-size:15px;color:var(--blue);font-weight:600}
+.program-head a:hover {text-decoration:underline;text-underline-offset:4px}
+.program-head span {font:18px Arial;margin-left:5px}
+.program-picker {display:none}
+.program {display:grid;position:relative;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;align-items:center;padding:4vw 0}
+.program+.program {border-top:1px solid var(--line)}
+.program-name {align-self:end}
+.program-name h3 {font-size:min(6.1vw,94px);font-weight:650;letter-spacing:-.047em;line-height:1.05}
+.program-name .line,.program-name .line span {display:block}
+.program-name .line {overflow:hidden;padding-block:.115em;margin-block:-.115em}
+.program-name .line:last-child {color:var(--blue);font-size:.76em;letter-spacing:-.04em;white-space:nowrap}
+.program-details {align-self:start;margin-top:clamp(18px,3.4svh,42px)}
+.program-details p {font-size:clamp(16px,1.36vw,21px);max-width:33ch;margin-bottom:clamp(20px,3.6svh,42px)}
+.program-art {
+  grid-area:1/2/3/3;position:relative;aspect-ratio:1;width:min(78%,480px);
+  justify-self:center;overflow:hidden;border-radius:clamp(18px,2vw,30px);
+  box-shadow:0 16px 42px -18px #1539754a,0 0 0 1px var(--line);
+}
+.program-photo,.program-photo img {display:block;width:100%;height:100%}
+.program-photo {overflow:hidden}
+.program-photo img {object-fit:cover}
+
+/* The program index stays in view while one continuous photo strip moves behind it. */
+.programs.is-sequence {height:var(--track)}
+.is-sequence .program-view {
+  position:sticky;top:var(--bar);height:calc(100svh - var(--bar));display:grid;
+  grid-template-columns:auto 1fr;grid-template-rows:auto minmax(0,1fr);
+  column-gap:clamp(20px,4vw,80px);width:100%;overflow:clip;
+  background:linear-gradient(112deg,var(--bg),var(--sky) 52%,var(--tint));
+}
+.is-sequence .program-head,.is-sequence .program-picker {background:var(--bg)}
+.is-sequence .program-head {margin-left:var(--gutter);padding-block:0}
+.is-sequence .program-head a {position:absolute;right:var(--gutter);z-index:2}
+.is-sequence .program-picker {
+  grid-area:1/2;display:flex;align-items:center;justify-content:space-evenly;
+  padding-right:calc(var(--gutter) + 155px);gap:1.1vw;
+}
+.is-sequence .program-view::before {
+  content:"";grid-area:1/1/2/3;background:var(--bg);border-bottom:1px solid var(--line);
+  position:absolute;inset:0;
+}
+.is-sequence .program-head,.is-sequence .program-picker {z-index:1;border-bottom:1px solid var(--line)}
+.is-sequence .program-head {z-index:3}
+.program-picker button {
+  position:relative;color:var(--muted);font-size:clamp(14px,1.05vw,17px);
+  font-weight:580;letter-spacing:-.02em;padding:0 2px;height:clamp(54px,8svh,78px);
+}
+.program-picker button:after {
+  content:"";height:3px;position:absolute;inset:auto 0 -1px;background:var(--blue);
+  transform:scaleX(0);transition:transform .25s ease-out;
+}
+.program-picker button[aria-pressed=true]:after {transform:scaleX(1)}
+.program-picker button:is(:hover,[aria-pressed=true]) {color:var(--blue)}
+.program-picker span {display:none}
+.is-sequence .program-frames {position:relative;grid-area:2/1/3/3;min-height:0;counter-reset:chapter}
+.is-sequence .program {counter-increment:chapter;position:absolute;inset:0;border:none;padding:0;visibility:hidden}
+.is-sequence .program:first-child {visibility:visible}
+.is-sequence .program-name,.is-sequence .program-details {position:relative;z-index:2;padding-left:var(--gutter);padding-right:1vw}
+.is-sequence .program-name::before {
+  content:counter(chapter,decimal-leading-zero) "    /    06";white-space:pre;display:block;
+  font-size:15px;letter-spacing:.03em;font-variant-numeric:tabular-nums;font-weight:620;
+  color:var(--muted);margin-bottom:clamp(14px,2.6svh,28px);
+}
+.is-sequence .program-name h3 {font-size:min(6vw,10.6svh,98px)}
+.is-sequence .program-art {
+  --tile:min(34vw,55svh,490px);
+  width:var(--tile);height:min(100%,var(--tile));min-height:0;
+  aspect-ratio:auto;pointer-events:none;justify-self:center;
+}
+/* Adjacent images slide through the same frame. Draw its shadow just once. */
+.is-sequence .program[inert] .program-art {box-shadow:none}
+.is-sequence .program:first-child .program-art {background:linear-gradient(130deg,var(--bg),var(--mist))}
+.is-sequence .program-photo {position:absolute;inset:0}
+.is-sequence .program-photo img {object-position:50% 41%}
+.is-sequence .program:first-child img {transform-origin:72% 24%}
+.is-sequence .program-details p {max-width:min(32ch,90%)}
+@media (min-aspect-ratio:2/1) {
+  .is-sequence .program-art {justify-self:start;margin-left:min(8vw,140px)}
+  .is-sequence .program-name h3 {font-size:min(6vw,10svh)}
+}
+@media(max-width:1100px){
+  .is-sequence .program-view {column-gap:2vw}
+  .is-sequence .program-head {margin-left:3vw}
+  .is-sequence .program-head a {right:3vw;font-size:14px}
+  .is-sequence .program-picker {padding-right:calc(3vw + 132px);gap:6px}
+  .program-picker button {font-size:13px}
+}
+@media(max-width:960px){
+  .is-sequence .program-head h2 {font-size:18px}
+  .is-sequence .program-head a {display:none}
+  .is-sequence .program-picker {padding-right:3vw}
+  .is-sequence .program-name,.is-sequence .program-details {padding-left:4vw}
+  .is-sequence .program-art {--tile:min(39vw,53svh)}
+}
+@media(max-width:760px){
+  .program-head {padding-block:16px}
+  .program-head h2 {font-size:clamp(16px,4.6vw,22px)}
+  .program-head a {font-size:13px}
+  .program {display:flex;flex-direction:column;text-align:center;gap:20px;padding-block:32px}
+  .program-name,.program-details {align-self:center;margin:0}
+  .program-name h3 {font-size:min(11.5vw,60px)}
+  .program-details p {margin:0 auto 15px}
+  .program-details .btn {margin:auto;min-height:44px}
+  .program-art {width:min(75vw,320px);order:1}
+  .is-sequence .program-view {grid-template-columns:1fr;grid-template-rows:auto 1fr auto}
+  .is-sequence .program-head {margin:0;padding:0 var(--gutter);min-height:48px}
+  .is-sequence .program-head h2 {font-size:clamp(16px,4.4vw,21px)}
+  .is-sequence .program-head a {display:block;position:static;font-size:clamp(12px,3.4vw,14px)}
+  .is-sequence .program-view::before {display:none}
+  .is-sequence .program-picker {grid-area:3/1;padding:0 3vw;gap:5px;border:0}
+  .program-picker button {font-size:0;flex:1;height:48px}
+  .program-picker button:after {top:0}
+  .program-picker span {display:inline;font-size:14px;font-variant-numeric:tabular-nums}
+  .is-sequence .program-frames {grid-area:2/1}
+  .is-sequence .program {
+    display:grid;grid-template-columns:1fr;grid-template-rows:auto minmax(0,min(70vw,35svh,340px)) auto;
+    justify-items:center;align-content:center;gap:clamp(14px,3svh,30px);padding-block:clamp(14px,2.4svh,28px);
+  }
+  .is-sequence .program-name,.is-sequence .program-details {padding:0;width:100%}
+  .is-sequence .program-name::before {display:none}
+  .is-sequence .program-name h3 {font-size:min(11.6vw,5.8svh,60px)}
+  .is-sequence .program-art {grid-area:2/1;--tile:min(70vw,35svh,340px)}
+  .is-sequence .program-details {grid-area:3/1}
+  .is-sequence .program-details p {max-width:min(39ch,90%);font-size:clamp(14px,1.9svh,17px);line-height:1.4;min-height:4.2em}
+}
+@media(max-width:760px) and (max-height:710px){
+  .is-sequence .program-head {min-height:42px}
+  .is-sequence .program {gap:12px;padding-block:12px;grid-template-rows:auto minmax(0,30svh) auto}
+  .is-sequence .program-name h3 {font-size:5.4svh}
+  .is-sequence .program-details p {font-size:13px;margin-bottom:10px}
+  .is-sequence .program-art {--tile:min(68vw,30svh)}
+}
+
+.is-sequence .program-name::before {opacity:var(--counter-alpha,1)}

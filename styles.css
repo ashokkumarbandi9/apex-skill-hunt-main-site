@@ -146,7 +146,7 @@ nav a:not(.btn):hover,nav a[aria-current]:not(.btn),nav a:not(.btn) span {color:
 .partner-note {font-size:13px}
 .benefit-card>span {float:right}
 .benefit-icon {font-size:38px;color:var(--brand);margin-bottom:20px}
-.cta {background:radial-gradient(ellipse at 92% 130%,#8a919c,transparent 60%),linear-gradient(110deg,#111214,#303338);--line:#ffffff44;color:white}
+.cta {background:radial-gradient(ellipse at 92% 130%,#345c9d,transparent 60%),linear-gradient(110deg,#0b1732,#183569);--line:#ffffff44;color:white}
 .cta-inner {gap:30px;flex-wrap:wrap}
 .cta p,.cta .eyebrow,.cta em {color:white;max-width:510px}
 .cta .btn {background:white;color:#18191d;box-shadow:0 10px 38px #0003}
@@ -302,3 +302,4 @@ main {overflow-x:clip}
     html:not(.depth) .rings {animation:orbit linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
   }
 }
+
