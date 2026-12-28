@@ -1,0 +1,6 @@
+.mobile-apps{display:none}
+.nav .apps-link{font-weight:700;white-space:nowrap}
+@media(min-width:1151px) and (max-width:1320px){.nav #navigation{gap:15px;font-size:14px}.container.nav{gap:14px}}
+@media(max-width:1150px){.nav .mobile-apps{display:inline-flex;white-space:nowrap;align-items:center;justify-content:center;margin-left:auto;min-height:36px;padding:0 12px;border-radius:24px;background:#1251d8;color:white;font-size:14px;font-weight:650}}
+@media(max-width:430px){header .container.nav{gap:3px}header .nav .mobile-apps{padding-inline:9px;font-size:13px}header .nav .brand{font-size:17px;gap:5px}header .nav .brand small{font-size:9px}}
+@media(max-width:365px){header .nav .brand{font-size:15px}header .nav .brand small{font-size:8px}header .nav .brand .apex-seal{width:38px;height:38px}header .nav .brand img{max-width:36px}header .nav .theme,header .nav .menu{width:30px}}
