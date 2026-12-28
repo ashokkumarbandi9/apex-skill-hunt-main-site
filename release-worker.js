@@ -1,6 +1,6 @@
 // Keep the exact URLs used by existing Android clients. No redirects or private credentials.
 const api='https://vsehjngxnyfkchkmqula.supabase.co/functions/v1/apex-apps?file=';
-const fixed=new Set(['Apex-Student-2.1.1.apk','Apex-Admin-1.1.1.apk']);
+const fixed=new Set(['Apex-Student-2.1.2.apk','Apex-Student-2.1.1.apk','Apex-Admin-1.1.1.apk']);
 const fresh={'Cache-Control':'no-store, max-age=0, must-revalidate','CDN-Cache-Control':'no-store'};
 async function current(app){
   try{

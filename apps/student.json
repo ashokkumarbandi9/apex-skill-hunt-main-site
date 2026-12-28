@@ -1,8 +1,8 @@
 {
-  "file": "Apex-Student-2.1.1.apk",
+  "file": "Apex-Student-2.1.2.apk",
   "packageName": "in.apexskillhunt.exams",
-  "versionCode": 6,
-  "versionName": "2.1.1",
-  "bytes": 2888489,
-  "sha256": "3e6a2aee72fd9cf504962350d8f250bc570d100b7d440eae4f6c6390abfecd99"
+  "versionCode": 7,
+  "versionName": "2.1.2",
+  "bytes": 3206401,
+  "sha256": "1dcea97097e761e13309713bc4eb81b2f14bb237266ad8148a8d02ee7d884cdd"
 }
