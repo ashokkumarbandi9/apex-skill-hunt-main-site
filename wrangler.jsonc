@@ -1,6 +1,13 @@
 {
   "name": "apex-skill-hunt-main-site",
   "compatibility_date": "2026-10-25",
-  "assets": { "directory": "." },
-  "previews": {}
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/apps/*"
+    ]
+  },
+  "previews": {},
+  "main": "release-worker.js"
 }
