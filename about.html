@@ -19,7 +19,14 @@
 })();
 </script>
 <link rel="stylesheet" href="styles.css?v=platinum3">
-<link rel="stylesheet" href="rings.css"><script defer src="rings.js"></script><link rel="stylesheet" href="/apps/nav.css"></head>
+<link rel="stylesheet" href="rings.css"><script defer src="rings.js"></script><link rel="stylesheet" href="/apps/nav.css"><style>
+#leadership .team-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:24px}
+#leadership .team-card{flex:0 1 calc((100% - 48px)/3);min-width:0}
+#leadership .employee-id{display:block;font-size:13px;letter-spacing:.06em;font-weight:600;margin:8px 0 14px}
+#leadership .team-contact a{display:block;font-size:14px;overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:3px;padding:3px 0}
+@media(max-width:990px){#leadership .team-card{flex-basis:calc(50% - 12px)}}
+@media(max-width:660px){#leadership .team-card{flex-basis:100%;max-width:410px}}
+</style></head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="container nav">
@@ -53,7 +60,20 @@
         <div class="team-info">
           <p class="team-role">Founder &amp; CEO</p>
           <h3>Ashok Kumar Bandi</h3>
+          <span class="employee-id">Employee ID · ASH-DIR-001</span>
           <p>Tech and non-tech trainer with 10+ years of experience.</p>
+        </div>
+      </article>
+      <article class="team-card reveal">
+        <div class="team-photo"><img src="assets/team-tarun.jpg" alt="Tarun Bantupalli, Business Development Manager" loading="lazy"></div>
+        <div class="team-info">
+          <p class="team-role">Business Development Manager</p>
+          <h3>Tarun Bantupalli</h3>
+          <span class="employee-id">Employee ID · ASH-EMP-002</span>
+          <div class="team-contact">
+            <a href="tel:+919581545250">+91 95815 45250</a>
+            <a href="mailto:tarunbantupalli@apexskillhunt.in">tarunbantupalli@<wbr>apexskillhunt.in</a>
+          </div>
         </div>
       </article>
       <article class="team-card reveal">
@@ -61,6 +81,7 @@
         <div class="team-info">
           <p class="team-role">Verbal Head</p>
           <h3>Arul Shekar</h3>
+          <span class="employee-id">Employee ID · ASH-EMP-003</span>
           <p>10+ years of experience in verbal training.</p>
         </div>
       </article>
@@ -69,6 +90,7 @@
         <div class="team-info">
           <p class="team-role">Technical Head</p>
           <h3>M G Asghar</h3>
+          <span class="employee-id">Employee ID · ASH-EMP-004</span>
           <p>Leads technical training and technical learning initiatives.</p>
         </div>
       </article>
@@ -77,6 +99,7 @@
         <div class="team-info">
           <p class="team-role">Senior Verbal &amp; Soft Skills Trainer</p>
           <h3>B S N Malleswara Rao</h3>
+          <span class="employee-id">Employee ID · ASH-EMP-005</span>
           <p>Brings more than 20 years of experience in verbal communication and soft skills training.</p>
         </div>
       </article>
