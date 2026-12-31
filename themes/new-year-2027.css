@@ -1,0 +1,47 @@
+html[data-occasion="new-year-2027"] :is(.stage,.page-hero) {
+  --ink:#fff;--muted:#d6e4ff;--blue:#ffda8d;--brand:#ffda8d;
+  color:white;background:url("./fireworks-2027.svg") right center / min(55vw,105svh) auto no-repeat,
+    radial-gradient(ellipse at 77% 49%,#194a9b 0%,transparent 53%),
+    linear-gradient(120deg,#060f27,#0c2454 68%,#071632);
+}
+html[data-occasion="new-year-2027"] .light {opacity:.08}
+html[data-occasion="new-year-2027"] .occasion-greeting {display:flex;align-items:center;gap:.6em;color:#ffdf99;
+  font:650 clamp(18px,1.8vw,29px)/1.2 "DM Sans",sans-serif;
+  letter-spacing:-.02em;margin-bottom:clamp(15px,2.5vh,26px)}
+html[data-occasion="new-year-2027"] .occasion-greeting::before {content:"";width:1.15em;height:1.15em;flex:none;background:currentColor;
+  clip-path:polygon(50% 0,59% 35%,85% 15%,65% 41%,100% 50%,65% 59%,85% 85%,59% 65%,50% 100%,41% 65%,15% 85%,35% 59%,0 50%,35% 41%,15% 15%,41% 35%)}
+html[data-occasion="new-year-2027"] .intro .btn:first-child {background:linear-gradient(110deg,#ffe9b6,#f9c564);color:#0b1c3e;border-color:transparent}
+html[data-occasion="new-year-2027"] .intro .btn.secondary {background:#0e2551;color:white;box-shadow:inset 0 0 0 1px #99b8ea99}
+html[data-occasion="new-year-2027"] .intro .btn:hover {background:#fff;color:#0b1c3e}
+html[data-occasion="new-year-2027"] .page-hero {background-size:38% auto,auto,auto}
+html[data-occasion="new-year-2027"] .page-hero h1 {color:white}
+html[data-occasion="new-year-2027"] .page-hero h1 em {color:#ffda8d}
+html[data-occasion="new-year-2027"] .page-hero p {color:#d6e4ff}
+html[data-occasion="new-year-2027"] .page-hero .eyebrow {display:none}
+html[data-occasion="new-year-2027"] .downloads .occasion-greeting {
+  justify-content:center;padding:30px 10px;border-radius:20px;
+  background:url("./fireworks-2027.svg") right center / min(55vw,105svh) auto no-repeat,
+    radial-gradient(ellipse at 77% 49%,#194a9b 0%,transparent 53%),
+    linear-gradient(120deg,#060f27,#0c2454 68%,#071632);background-size:36% auto,auto,auto;
+}
+@media(max-width:760px){
+  html[data-occasion="new-year-2027"] .occasion-greeting {justify-content:center;margin-bottom:12px}
+  html[data-occasion="new-year-2027"] .stage {background-size:auto min(110vw,53svh),auto,auto;background-position:center 98%,center,center}
+  html[data-occasion="new-year-2027"] .page-hero {background-size:78% auto,auto,auto;background-position:190% 0,center,center}
+  html[data-occasion="new-year-2027"] .page-hero .occasion-greeting {justify-content:flex-start}
+}
+@media(max-height:740px) and (min-width:761px){
+  html[data-occasion="new-year-2027"] .intro h1 {font-size:min(6.32vw,10svh)}
+  html[data-occasion="new-year-2027"] .intro p {margin-block:14px 20px}
+  html[data-occasion="new-year-2027"] .cue {bottom:3%}
+}
+@media(max-width:760px) and (max-height:700px){
+  html[data-occasion="new-year-2027"].moving .stage {background-size:auto 44svh,auto,auto;background-position:center bottom,center,center}
+  html[data-occasion="new-year-2027"].moving .lead {padding-top:16px}
+  html[data-occasion="new-year-2027"] .intro h1 {font-size:min(11vw,52px)}
+  html[data-occasion="new-year-2027"] .occasion-greeting {font-size:16px;margin-bottom:9px}
+}
+@media(prefers-reduced-motion:reduce),(max-height:560px){
+  html[data-occasion="new-year-2027"] .stage {background-position:right -15vw top,center,center;background-size:52% auto,auto,auto}
+  html[data-occasion="new-year-2027"] .intro .occasion-greeting {justify-content:center}
+}
