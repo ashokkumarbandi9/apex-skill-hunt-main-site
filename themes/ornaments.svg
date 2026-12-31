@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 205">
+<defs>
+ <radialGradient id="berry" cx=".32" cy=".21" r=".81">
+  <stop stop-color="#ffad80"/><stop offset=".21" stop-color="#ff4850"/><stop offset=".61" stop-color="#d8062f"/><stop offset=".91" stop-color="#78011c"/><stop offset="1" stop-color="#c61932"/>
+ </radialGradient>
+ <radialGradient id="gold" cx=".35" cy=".22" r=".79">
+  <stop stop-color="#fffde8"/><stop offset=".24" stop-color="#ffdd82"/><stop offset=".62" stop-color="#ffb134"/><stop offset=".9" stop-color="#ba580c"/><stop offset="1" stop-color="#ed992b"/>
+ </radialGradient>
+ <linearGradient id="foil"><stop stop-color="#b66018"/><stop offset=".32" stop-color="#fff3b2"/><stop offset=".6" stop-color="#db8b31"/><stop offset=".86" stop-color="#fff0a0"/><stop offset="1" stop-color="#c37820"/></linearGradient>
+ <radialGradient id="lit"><stop stop-color="#fffde5"/><stop offset=".13" stop-color="#ffe298" stop-opacity=".95"/><stop offset=".28" stop-color="#ffbc45" stop-opacity=".42"/><stop offset="1" stop-color="#ffb229" stop-opacity="0"/></radialGradient>
+ <g id="bulb"><circle r="15" fill="url(#lit)"/><ellipse rx="2.4" ry="3.5" fill="#ffffd5"/></g>
+ <g id="snow" stroke="currentColor" fill="none" stroke-linecap="round" stroke-width="1.6">
+  <path id="arm" d="M0-15V15M-4-11L0-7L4-11M-4 11L0 7L4 11"/><use href="#arm" transform="rotate(60)"/><use href="#arm" transform="rotate(-60)"/>
+ </g>
+ <g id="ball">
+  <circle cy="-33" r="4.5" stroke="#f6c96c" stroke-width="2" fill="none"/>
+  <rect x="-7" y="-34" width="14" height="9" rx="2" fill="url(#foil)"/>
+  <circle r="28"/>
+  <ellipse cx="-10" cy="-16" rx="8.5" ry="4" fill="#fff" opacity=".6" transform="rotate(-25 -10 -16)"/>
+  <path d="M-24 10Q-16 25 2 25" fill="none" stroke="#ffcf84" stroke-width="1.3" opacity=".65"/>
+ </g>
+ <g id="ruby">
+  <use href="#ball" fill="url(#berry)"/>
+  <use href="#snow" color="#fff4ca" transform="translate(3 2) rotate(12) scale(.96)"/>
+  <path stroke="#ffda9f" d="M-26-9Q-19-5-16-6M-27 7Q-17 12-11 12M27-7L20-6M25 10L19 11" fill="none"/>
+ </g>
+ <g id="amber">
+  <use href="#ball" fill="url(#gold)"/>
+  <path d="M-27-5Q0-11 26-7M-27 2Q0-4 27 0M-27 9Q0 3 26 7" stroke="#fff1b7" fill="none" stroke-width="2"/>
+  <path d="M-26 14Q0 8 24 12M-25-11Q0-17 24-13" stroke="#a35c20" fill="none" stroke-dasharray="2 3"/>
+ </g>
+ <g id="star">
+  <path d="M0-26L7-8L25-7L11 5L15 22L0 13L-15 22L-11 5L-25-7L-7-8Z" fill="url(#foil)" stroke="#ffe694"/>
+  <path d="M0 0V-26L7-8ZM0 0L25-7L11 5ZM0 0L15 22L0 13ZM0 0L-15 22L-11 5ZM0 0L-25-7L-7-8Z" fill="#fff6c4" opacity=".74"/>
+ </g>
+</defs>
+ <path stroke="#ffd786" stroke-width="1.5" d="M30 0V22.1"/><use href="#amber" transform="translate(30 48) scale(0.7)"/>
+ <path stroke="#ffd786" stroke-width="1.5" d="M100 0V105.4"/><use href="#star" transform="translate(100 127) scale(0.9)"/>
+ <path stroke="#ffd786" stroke-width="1.5" d="M187 0V22.940000000000005"/><use href="#ruby" transform="translate(187 74) scale(1.38)"/>
+ <path stroke="#ffd786" stroke-width="1.5" d="M253 0V118.56"/><use href="#amber" transform="translate(253 160) scale(1.12)"/>
+ <path stroke="#ffd786" stroke-width="1.5" d="M290 0V21.4"/><use href="#star" transform="translate(290 37) scale(0.65)"/>
+</svg>

@@ -45,3 +45,175 @@ html[data-occasion="new-year-2027"] .downloads .occasion-greeting {
   html[data-occasion="new-year-2027"] .stage {background-position:right -15vw top,center,center;background-size:52% auto,auto,auto}
   html[data-occasion="new-year-2027"] .intro .occasion-greeting {justify-content:center}
 }
+
+/* Christmas and New Year */
+html[data-occasion="new-year-2027"] {
+  --velvet:linear-gradient(#df1623,#ac000d 80%,#990413);
+  --gold-edge:inset 0 0 0 1.5px #ffbe63,inset 0 2px 2px #fff5,0 3px 10px #44020855;
+  --festive-bar:#1b0804 url('./pine.webp') center 14% / 435px 150% repeat-x;
+  --scene:url('./village.webp');
+}
+html[data-occasion="new-year-2027"] header {
+  background:var(--festive-bar)!important;
+  color:#fff5df!important;--muted:#ffe9c1;--ink:#fff;--brand:#ffe2a1;--blue:#ffda85;
+  --fg:#fff;--sub:#ffebd3;--pop:#ffda8c;--line-ui:#ffdb8a55;
+  border-color:#9d662c!important;box-shadow:0 1px #a06726!important;
+}
+html[data-occasion="new-year-2027"] header .apex-seal::before {filter:brightness(1.65)}
+html[data-occasion="new-year-2027"] header .apex-seal img {filter:brightness(1.4) drop-shadow(0 1px 3px #000)}
+html[data-occasion="new-year-2027"] header .apex-seal:not(.seal-hero)::after {
+  inset:-12% 49% 65% -13%;background:url('./santa-hat.svg') center/contain no-repeat;
+  border:0;transform:rotate(-24deg);border-radius:0;z-index:3;
+}
+html[data-occasion="new-year-2027"] :is(.btn,.nav .mobile-apps,.gallery-tools button) {
+  background:var(--velvet)!important;border:0!important;color:white!important;
+  box-shadow:var(--gold-edge)!important;text-shadow:0 1px 2px #680610;
+}
+html[data-occasion="new-year-2027"] :is(.btn,.nav .mobile-apps,.gallery-tools button):enabled:hover, html[data-occasion="new-year-2027"] a.btn:hover {filter:brightness(1.15)}
+html[data-occasion="new-year-2027"] :is(header .theme,header .menu,.logo-control) {
+  background:linear-gradient(#164939,#05281e)!important;color:#fff2b8!important;
+  box-shadow:inset 0 0 0 1.2px #eabe68!important;border:none!important;border-radius:50%;
+}
+html[data-occasion="new-year-2027"] .stage .lead {
+  background-color:#061329;
+  background-image:var(--scene);
+  background-size:100% 100%;background-position:center;background-repeat:no-repeat;
+}
+html[data-occasion="new-year-2027"] .stage .lead :is(.occasion-greeting,p) {
+  position:absolute!important;width:1px;height:1px;white-space:nowrap;overflow:hidden;
+  clip-path:inset(50%);margin:0;
+}
+html[data-occasion="new-year-2027"] .stage .lead .intro {
+  position:absolute;inset:75.2% 0 auto;transform:translateY(-50%);width:100%;
+  text-align:center;display:flex;flex-direction:column;align-items:center;gap:clamp(9px,1.35svh,20px);
+}
+html[data-occasion="new-year-2027"] .stage .lead .intro h1 {
+  font:700 clamp(17px,min(2vw,3.55svh),32px)/1.15 'DM Sans',sans-serif;
+  color:#fff9ee;letter-spacing:-.018em;text-shadow:0 2px 6px #071326;margin:0;
+}
+html[data-occasion="new-year-2027"] .stage .lead .intro h1 em {font:inherit;color:inherit}
+html[data-occasion="new-year-2027"] .stage .lead .intro h1 br {display:none}
+html[data-occasion="new-year-2027"] .stage .lead .intro h1 em::before {content:' '}
+html[data-occasion="new-year-2027"] .stage .lead .intro .actions {display:flex;flex-wrap:nowrap;justify-content:center;gap:clamp(6px,.9vw,15px);margin:0}
+html[data-occasion="new-year-2027"] .stage .lead .intro .actions :is(a,button) {
+  border-radius:40px;font:670 clamp(13px,1.16vw,18px)/1 'DM Sans',sans-serif;
+  min-height:clamp(40px,min(4vw,6.4svh),58px);padding-inline:clamp(13px,1.66vw,36px);
+  gap:8px;white-space:nowrap;
+}
+html[data-occasion="new-year-2027"] .stage .lead .intro .actions :is(a,button):last-child {
+  background:linear-gradient(#104434,#032a27)!important;box-shadow:var(--gold-edge)!important;
+  color:#fff4dc!important;border:0!important;
+}
+html[data-occasion="new-year-2027"] .stage .lead .intro .actions :is(a,button):hover {filter:brightness(1.2)}
+html[data-occasion="new-year-2027"] .holiday-sky {position:fixed;inset:0;z-index:5;pointer-events:none;width:100%;height:100%;border:0}
+html[data-occasion="new-year-2027"] .holiday-playback {
+  display:grid;place-items:center;position:fixed;z-index:8;right:14px;bottom:max(14px,env(safe-area-inset-bottom));
+  width:40px;height:40px;border:1px solid #ffd275;border-radius:50%;padding:0;
+  background:#200909df;color:#ffe5a4;cursor:pointer;box-shadow:0 2px 6px #0004;
+}
+html[data-occasion="new-year-2027"] .holiday-playback::before {content:"";border-inline:3px solid currentColor;width:10px;height:13px;box-sizing:border-box}
+html[data-occasion="new-year-2027"] .holiday-playback[data-paused=true]::before {border:7px solid transparent;border-left:11px solid currentColor;width:0;height:0;translate:5px 0}
+html[data-occasion="new-year-2027"]:has(.modal-backdrop) :is(.holiday-sky,.holiday-playback) {display:none}
+@media(max-aspect-ratio: 6/5) and (min-height:561px), (max-width:600px) and (orientation:portrait) {
+  html[data-occasion="new-year-2027"] {--scene:url('./village-mobile.webp')}
+  html[data-occasion="new-year-2027"] .stage .lead {background-size:max(100%,45svh) 100%}
+  html[data-occasion="new-year-2027"] .stage .lead .intro {top:49%;gap:clamp(10px,2svh,19px)}
+  html[data-occasion="new-year-2027"] .stage .lead .intro h1 {font-size:clamp(17px,4.8vw,28px)}
+  html[data-occasion="new-year-2027"] .stage .lead .intro .actions :is(a,button) {min-height:clamp(42px,6svh,56px);font-size:clamp(12px,3.4vw,17px);padding-inline:clamp(11px,3.6vw,25px);gap:5px}
+}
+@media(max-width:1000px) and (orientation:landscape){
+  html[data-occasion="new-year-2027"] .stage .lead .intro .actions :is(a,button) {font-size:12px;min-height:36px;padding-inline:12px;gap:5px}
+  html[data-occasion="new-year-2027"] .stage .lead .intro {gap:6px}
+}
+@media(max-width:360px){
+  html[data-occasion="new-year-2027"] .stage .lead .intro .actions :is(a,button) {padding-inline:10px;font-size:12px;gap:4px}
+  html[data-occasion="new-year-2027"] .holiday-playback {width:36px;height:36px;right:8px;bottom:10px}
+}
+html:root[data-occasion="new-year-2027"] {
+  --bg:#fffaf0;--surface:#fffdf7;--tint:#f4e6cf;--sky:#fff8ec;--mist:#f7c67e;--wash:#f4ead7;
+  --ink:#192f28;--muted:#4b564e;--line:#9a621d46;--blue:#ad1020;--brand:#a60b1c;
+  --action:#b20616;--button:var(--velvet);--contrast:white;--glass:#fffbf2f5;
+}
+html[data-occasion="new-year-2027"][data-theme="dark"] {
+  --bg:#071d1d;--surface:#0c2726;--tint:#0d302e;--sky:#0c2229;--mist:#142e45;--wash:#102e2c;
+  --ink:#fff7e3;--muted:#ceded8;--line:#e6b56550;--blue:#ffd481;--brand:#ffd481;--glass:#0a2221f5;
+}
+html[data-occasion="new-year-2027"] header .theme,html[data-occasion="new-year-2027"] header .menu {height:auto;aspect-ratio:1}
+html[data-occasion="new-year-2027"] header .progress {background:linear-gradient(90deg,#f22b29,#ffda79)}
+html[data-occasion="new-year-2027"] .stage .lead {width:100%;max-width:none;padding:0;min-height:0;height:max(385px,calc(100svh - var(--bar)))}
+html[data-occasion="new-year-2027"] .stage .lead .cue {bottom:3%;left:3%;padding:9px 15px;border-radius:25px;color:#fff2d5;background:#180807dc;border:1px solid #f3be67}
+html[data-occasion="new-year-2027"] .stage .ground {display:none}
+html[data-occasion="new-year-2027"].moving .kit {opacity:var(--reveal-deck,0)}
+html[data-occasion="new-year-2027"] .campus {
+  --coat:linear-gradient(120deg,#fa3246,#a00012 60%,#dc0524);
+  --rim:linear-gradient(90deg,#6b0716,#ff8b79 9%,#980017 41%,#ea203a);
+}
+html[data-occasion="new-year-2027"] .library {--coat:linear-gradient(130deg,#fff5b3,#ebae4b 50%,#ffecae);--rim:#b98230}
+html[data-occasion="new-year-2027"] .library .symbol {color:#783b00}
+html[data-occasion="new-year-2027"] .tests {--coat:linear-gradient(140deg,#52c59c,#066044 56%,#01251c);--rim:#053923}
+html[data-occasion="new-year-2027"] .seal-hero {border-radius:50%;background:radial-gradient(#860514,#ac0a15 67%,transparent 70%)}
+html[data-occasion="new-year-2027"] .stage .kit .label {color:white}
+html[data-occasion="new-year-2027"] .page-hero,html[data-occasion="new-year-2027"] .downloads>.occasion-greeting,html[data-occasion="new-year-2027"] :is(.closing,.cta) {
+  color:white;--ink:white;--brand:#ffda8d;--muted:#fff1dc;
+  background:url('./ornaments.svg') 96% 0 / min(25%,285px) auto no-repeat,
+    url('./fireworks-2027.svg') right center/45% auto no-repeat,linear-gradient(120deg,#061328,#102548 60%,#5e1020);
+}
+html[data-occasion="new-year-2027"] .page-hero .container {max-width:90%}
+html[data-occasion="new-year-2027"] :is(.team-card,.app-choice,.contact-form,.program-art,.benefit-card,.value-card) {border-color:#d6ab69;box-shadow:0 0 0 1px #e7bd7644,0 12px 32px -20px #5a240f62}
+html[data-occasion="new-year-2027"] .contact-form {padding:clamp(18px,3vw,36px);background:var(--surface);border-radius:22px;border-top:4px solid var(--brand)}
+html[data-occasion="new-year-2027"] :is(input,textarea,select) {accent-color:var(--action)}
+html[data-occasion="new-year-2027"] .program-picker button[aria-pressed=true] {color:var(--brand)}
+html[data-occasion="new-year-2027"] .program-picker button[aria-pressed=true]::after {background:linear-gradient(90deg,#c21728,#e4af4f)}
+html[data-occasion="new-year-2027"] :is(.kicker,.eyebrow,.team-role,.step-number) {color:var(--brand)}
+html[data-occasion="new-year-2027"] .kicker::before {content:"✦ ";color:var(--brand)}
+html[data-occasion="new-year-2027"] .method {background:radial-gradient(ellipse at top right,var(--tint),var(--bg))}
+html[data-occasion="new-year-2027"] footer {
+  --ink:#fff3df;--muted:#f7dfc5;--brand:#ffd387;--line:#ffdb9944;
+  background:#1d0904 url('./pine.webp') center / auto 114% repeat-x;color:var(--muted);
+  padding-block:clamp(62px,8vw,118px);
+}
+html[data-occasion="new-year-2027"] .footer-grid {padding-block:20px}
+html[data-occasion="new-year-2027"] footer :is(h4,a:hover) {color:#ffd37c}
+html[data-occasion="new-year-2027"] .copyright {padding-block:15px}
+@media(max-width:1150px){
+  html[data-occasion="new-year-2027"] header nav {background:#230d08;color:#fff4d7}
+}
+@media(max-width:760px){
+  html[data-occasion="new-year-2027"] .stage .lead .cue {display:none}
+  html[data-occasion="new-year-2027"] .page-hero {background-size:19% auto,64% auto,auto;background-position:right top,180% 0,center}
+  html[data-occasion="new-year-2027"] .page-hero .occasion-greeting {font-size:16px;max-width:78%;text-wrap:balance}
+  html[data-occasion="new-year-2027"] .downloads>.occasion-greeting {background-size:14% auto,40% auto,auto;font-size:17px;text-align:center;text-wrap:balance;padding-inline:10%}
+  html[data-occasion="new-year-2027"] footer {padding-block:90px;background-size:620px 120%;background-color:#1d0904}
+}
+@media(min-aspect-ratio:21/10){
+  html[data-occasion="new-year-2027"] .stage .lead {background-size:cover;background-position:center 51%}
+}
+
+@media(min-aspect-ratio: 2/3) and (max-aspect-ratio: 13/10) and (min-height: 561px){
+  html[data-occasion="new-year-2027"] {--scene:url('./village-tablet.webp')}
+  html[data-occasion="new-year-2027"] .stage .lead {background-size:100% 100%}
+  html[data-occasion="new-year-2027"] .stage .lead .intro {top:57.5%;gap:13px}
+  html[data-occasion="new-year-2027"] .stage .lead .intro h1 {font-size:clamp(16px,3.1vw,29px)}
+  html[data-occasion="new-year-2027"] .stage .lead .intro :is(.actions,.portal-actions) :is(a,button) {font-size:clamp(12px,1.85vw,18px);padding-inline:clamp(10px,2vw,24px)}
+}
+@media(min-aspect-ratio:21/10){
+  html[data-occasion="new-year-2027"] .stage .lead {background-size:auto 100%;background-position:center}
+}
+
+html[data-occasion="new-year-2027"] :is(header a,header button,.intro a,.lead .cue) {transition-property:transform,filter}
+html[data-occasion="new-year-2027"] header .nav a:not(.btn) {color:#fff8ec}
+html[data-occasion="new-year-2027"] header .nav a:not(.btn):hover {color:#ffcf74}
+html[data-occasion="new-year-2027"] .campus .face {background:url('/themes/gift.svg') center/100% 100%,linear-gradient(120deg,#fa3246,#a00012 60%,#dc0524)}
+html[data-occasion="new-year-2027"] .stage .lead .intro h1 {color:#fffdf3}
+html[data-occasion="new-year-2027"] .stage .lead .intro .actions a {transition-property:transform,filter}
+html[data-occasion="new-year-2027"] .stage .lead .cue {background:#1a0c07f5;color:#fff6d6}
+
+html[data-occasion="new-year-2027"] .downloads>.occasion-greeting {
+  background-position:right top,right center,center;
+  background-size:14% auto,40% auto,auto;
+  padding-inline:16%;font-size:clamp(16px,1.7vw,23px);text-align:center;text-wrap:balance
+}
+html[data-occasion="new-year-2027"] header :is(button,a) {transition:transform .2s ease,filter .2s ease}
+html[data-occasion="new-year-2027"] .stage .lead .intro .actions a {transition:transform .2s ease,filter .2s ease}
+html[data-occasion="new-year-2027"] .nav a:focus-visible,
+html[data-occasion="new-year-2027"] .stage a:focus-visible {outline:3px solid #fff;outline-offset:3px}

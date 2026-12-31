@@ -108,6 +108,7 @@
       const reveal = ramp(p,.295,.41)*(1-ramp(p,.56,.64));
       const zoom = ramp(p,.61,.91);
       alpha(lead,1-leave);
+      kit.style.setProperty('--reveal-deck',String(ramp(p,.095,.245)));
       transform(lead, 'translate3d(0,'+(-h*leave*.1)+'px,0)');
       active(lead,p<.14);
       alpha(title,reveal);
@@ -175,7 +176,7 @@
       document.documentElement.classList.remove('moving');
       bevels.flat().forEach(e=>e.remove());
       [kit,lead,photo].forEach(n=>active(n,true));
-      [story,title,caption,lead,photo,shadows,light,...tiles,...glasses,...labels,shots[0].querySelector('img')].forEach(n=>n.removeAttribute('style'));
+      [story,title,caption,lead,kit,photo,shadows,light,...tiles,...glasses,...labels,shots[0].querySelector('img')].forEach(n=>n.removeAttribute('style'));
       kit.classList.remove('ready');
     };
   });
